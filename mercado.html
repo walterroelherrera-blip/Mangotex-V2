@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#08090d">
+
+  <title>Mangotex Market | Descubre tu esencia</title>
+
+  <link rel="icon" href="Logo.png">
+  <link rel="stylesheet" href="mercado.css">
+
+  <script src="mercado.js" defer></script>
+
+</head>
+
+<body>
+
+  <!-- FONDO AMBIENTAL -->
+
+  <div class="fondo-ambiental" aria-hidden="true"></div>
+
+  <!-- BARRA DE NAVEGACIÓN -->
+
+  <nav class="market-nav">
+
+    <a href="index.html" class="market-logo">
+
+      <img src="Logo.png?v=2" alt="Mangotex">
+
+      <div>
+        <strong>MANGOTEX</strong>
+        <span>MARKET</span>
+      </div>
+
+    </a>
+
+    <div class="nav-acciones">
+
+      <a href="index.html">Inicio</a>
+
+      <button id="abrirCarrito" class="boton-carrito">
+
+        Carrito
+        <span id="contadorCarrito">0</span>
+
+      </button>
+
+    </div>
+
+  </nav>
+
+  <!-- PORTADA -->
+
+  <header class="market-hero">
+
+    <span class="market-etiqueta">
+      MANGOTEX COLLECTION
+    </span>
+
+    <h1>
+      Descubre tu <span>esencia.</span>
+    </h1>
+
+    <p>
+      Explora nuestra colección de fragancias.
+      Encuentra el aroma que define tu personalidad.
+    </p>
+
+    <div class="buscador">
+
+      <input
+        type="search"
+        id="buscarProducto"
+        placeholder="Buscar fragancias, marcas y más..."
+        aria-label="Buscar fragancias"
+      >
+
+    </div>
+
+  </header>
+
+  <!-- CATÁLOGO -->
+
+  <main class="market-contenedor">
+
+    <section class="catalogo">
+
+      <div class="catalogo-cabecera">
+
+        <div>
+
+          <span class="seccion-etiqueta">
+            NUESTRA COLECCIÓN
+          </span>
+
+          <h2>Explora nuestras fragancias.</h2>
+
+          <p id="contadorProductos">
+            Cargando colección...
+          </p>
+
+        </div>
+
+        <select id="ordenProductos" aria-label="Ordenar productos">
+
+          <option value="default">Recomendados</option>
+          <option value="menor">Menor precio</option>
+          <option value="mayor">Mayor precio</option>
+          <option value="nombre">Nombre A-Z</option>
+
+        </select>
+
+      </div>
+
+      <!-- CATEGORÍAS -->
+
+      <div class="categorias">
+
+        <button class="categoria activa" data-categoria="todos">
+          Todos
+        </button>
+
+        <button class="categoria" data-categoria="disenador">
+          Diseñador
+        </button>
+
+        <button class="categoria" data-categoria="arabe">
+          Árabe
+        </button>
+
+        <button class="categoria" data-categoria="ofertas">
+          Ofertas
+        </button>
+
+        <button class="categoria" data-categoria="nuevos">
+          Novedades
+        </button>
+
+      </div>
+
+      <!-- PRODUCTOS GENERADOS AUTOMÁTICAMENTE -->
+
+      <div class="productos-grid" id="listaProductos"></div>
+
+      <div id="sinResultados" hidden>
+
+        <h3>No encontramos fragancias.</h3>
+
+        <p>Intenta realizar otra búsqueda.</p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- CARRITO DE COMPRAS -->
+
+  <div class="carrito-overlay" id="carritoOverlay" hidden></div>
+
+  <aside
+    class="carrito-panel"
+    id="carritoPanel"
+    aria-label="Carrito de compras"
+    hidden
+  >
+
+    <div class="carrito-cabecera">
+
+      <h2>Tu carrito</h2>
+
+      <button id="cerrarCarrito" aria-label="Cerrar carrito">
+        ✕
+      </button>
+
+    </div>
+
+    <div id="productosCarrito"></div>
+
+    <div class="carrito-resumen">
+
+      <div class="carrito-total">
+
+        <span>Subtotal</span>
+        <strong id="totalCarrito">$0.00 MXN</strong>
+
+      </div>
+
+      <button id="finalizarPedido">
+        Continuar pedido
+      </button>
+
+    </div>
+
+  </aside>
+
+  <!-- PIE DE PÁGINA -->
+
+  <footer class="market-footer">
+
+    <img src="Logo.png?v=2" alt="Mangotex">
+
+    <h3>MANGOTEX MARKET</h3>
+
+    <p>Innovación. Calidad. Futuro.</p>
+
+    <a href="index.html">
+      Volver a Mangotex
+    </a>
+
+    <p>
+      © <span id="anioMarket">2026</span> Mangotex.
+      Todos los derechos reservados.
+    </p>
+
+  </footer>
+
+</body>
+</html>
