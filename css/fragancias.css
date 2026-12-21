@@ -533,3 +533,94 @@
   font-size:12px;
   font-weight:600;
 }
+
+/* =========================================
+   MANGOTEX - PERFIL SENSORIAL
+========================================= */
+
+.fragancia-rendimiento {
+  display: grid;
+  gap: 18px;
+  padding: 22px;
+  margin: 14px 0 28px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+}
+
+.fragancia-indicador {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.indicador-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.indicador-cabecera span {
+  color: #d1d5db;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.indicador-cabecera strong {
+  color: var(--color-fragancia, #ff9100);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.indicador-barra {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.indicador-relleno {
+  width: var(--nivel, 0%);
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--color-fragancia, #ff9100),
+    #ffffff
+  );
+  border-radius: 20px;
+  animation: llenarIndicador 0.9s ease-out;
+}
+
+.fragancia-aviso {
+  margin: 2px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #8b95a7;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+@keyframes llenarIndicador {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: var(--nivel, 0%);
+  }
+}
+
+@media (max-width: 600px) {
+  .fragancia-rendimiento {
+    padding: 16px;
+    gap: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indicador-relleno {
+    animation: none;
+  }
+}
