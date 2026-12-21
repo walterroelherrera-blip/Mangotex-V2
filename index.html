@@ -8,6 +8,13 @@
 
 <title>Mangotex | Una nueva experiencia</title>
 
+<link
+  rel="preload"
+  as="image"
+  href="./assets/imagenes/marca/Logo.png?v=2"
+  fetchpriority="high"
+>
+
 <link rel="icon" type="image/png" href="assets/imagenes/marca/Logo.png?v=2">
 
 <style>
@@ -1571,9 +1578,11 @@ body::before{
 
       <div class="loading-anillo"></div>
 
-      <img
-        src="./assets/imagenes/marca/Logo.png?v=2"
-        alt="Mangotex">
+<img
+  src="./assets/imagenes/marca/Logo.png?v=2"
+  alt="Mangotex"
+  loading="eager"
+  fetchpriority="high">
 
     </div>
 
@@ -1613,11 +1622,11 @@ body::before{
 
       setTimeout(() => {
         cargador.remove();
-      }, 750);
+      }, 400);
 
     }
 
-  }, 10000);
+  }, 4000);
 </script>
 
 <noscript>
