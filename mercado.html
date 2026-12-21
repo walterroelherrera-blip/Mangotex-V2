@@ -77,6 +77,25 @@
 
 </div>
 
+<script>
+  setTimeout(() => {
+
+    const cargador =
+      document.getElementById("marketLoading");
+
+    if (cargador) {
+
+      cargador.classList.add("finalizado");
+
+      setTimeout(() => {
+        cargador.remove();
+      }, 750);
+
+    }
+
+  }, 10000);
+</script>
+
 <noscript>
   <style>
     #marketLoading {
