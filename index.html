@@ -1002,6 +1002,234 @@ body::before{
   z-index:-1;
 }
 
+/* ========================================
+   NUESTROS PROYECTOS
+======================================== */
+
+.proyectos{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+
+  padding:150px 25px 100px;
+
+  background:linear-gradient(
+    180deg,
+    transparent 0%,
+    #101025 25%,
+    #171039 55%,
+    #10152b 85%,
+    #08090c 100%
+  );
+}
+
+.proyectos::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+
+  background:
+    radial-gradient(
+      ellipse at 15% 40%,
+      rgba(139,92,246,.28),
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 85% 65%,
+      rgba(57,124,255,.25),
+      transparent 50%
+    );
+
+  pointer-events:none;
+}
+
+.proyectos-contenedor{
+  max-width:1250px;
+  margin:auto;
+}
+
+.proyectos h2{
+  text-align:center;
+
+  font-size:clamp(35px,6vw,65px);
+  font-weight:800;
+  letter-spacing:-2px;
+
+  color:white;
+
+  text-shadow:
+    0 0 25px rgba(139,92,246,.5),
+    0 0 60px rgba(139,92,246,.2);
+}
+
+.proyectos-descripcion{
+  max-width:800px;
+  margin:30px auto 60px;
+
+  text-align:center;
+  color:#c3bfd4;
+
+  font-size:16px;
+  line-height:1.9;
+}
+
+/* DISTRIBUCIÓN AUTOMÁTICA */
+
+.proyectos-grid{
+  display:grid;
+
+  grid-template-columns:
+    repeat(auto-fit,minmax(min(100%,350px),1fr));
+
+  gap:30px;
+}
+
+/* PROYECTOS INDIVIDUALES */
+
+.proyecto-card{
+  display:flex;
+  flex-direction:column;
+
+  overflow:hidden;
+  border-radius:25px;
+
+  background:rgba(12,14,24,.8);
+  border:1px solid rgba(255,255,255,.12);
+
+  backdrop-filter:blur(20px);
+
+  transition:
+    transform .4s,
+    box-shadow .4s,
+    border-color .4s;
+}
+
+.proyecto-card:hover{
+  transform:translateY(-8px);
+
+  border-color:var(--color-proyecto);
+
+  box-shadow:
+    0 0 35px var(--brillo-proyecto);
+}
+
+/* IMÁGENES */
+
+.proyecto-imagen{
+  overflow:hidden;
+  padding:15px;
+}
+
+.proyecto-imagen img{
+  display:block;
+
+  width:100%;
+  aspect-ratio:1/1;
+  object-fit:contain;
+
+  border-radius:15px;
+
+  transition:transform .6s;
+}
+
+.proyecto-card:hover img{
+  transform:scale(1.025);
+}
+
+/* INFORMACIÓN */
+
+.proyecto-info{
+  display:flex;
+  flex-direction:column;
+  flex:1;
+
+  padding:15px 30px 30px;
+}
+
+.proyecto-categoria{
+  color:var(--color-proyecto);
+
+  font-size:12px;
+  letter-spacing:2px;
+
+  margin-bottom:12px;
+}
+
+.proyecto-info h3{
+  font-size:28px;
+  color:white;
+
+  margin-bottom:15px;
+}
+
+.proyecto-info p{
+  color:#b5b8c2;
+  line-height:1.8;
+
+  margin-bottom:25px;
+}
+
+/* BOTÓN SITIO WEB */
+
+.proyecto-boton{
+  display:block;
+
+  margin-top:auto;
+  padding:14px 20px;
+
+  border:1px solid var(--color-proyecto);
+  border-radius:12px;
+
+  color:white;
+  text-decoration:none;
+  text-align:center;
+
+  transition:.3s;
+}
+
+.proyecto-boton:hover{
+  background:var(--brillo-proyecto);
+
+  box-shadow:
+    0 0 20px var(--brillo-proyecto);
+}
+
+/* MENSAJE FINAL */
+
+.proyectos-futuro{
+  text-align:center;
+
+  margin-top:70px;
+
+  color:#a6a0bd;
+  font-size:15px;
+  letter-spacing:3px;
+}
+
+/* CELULARES */
+
+@media(max-width:768px){
+
+  .proyectos{
+    padding:90px 20px 70px;
+  }
+
+  .proyectos-grid{
+    gap:25px;
+  }
+
+  .proyecto-info{
+    padding:15px 20px 25px;
+  }
+
+  .proyectos-descripcion{
+    font-size:14px;
+    margin-bottom:35px;
+  }
+
+}
+
 </style>
 
 </head>
@@ -1039,6 +1267,8 @@ body::before{
   <a href="#redes">Redes</a>
 
   <a href="#contacto">Contacto</a>
+
+   <a href="#proyectos">Proyectos</a>
 
   <a href="#panel">Personal</a>
 
@@ -1357,6 +1587,39 @@ body::before{
 
 </section>
 
+   <!-- NUESTROS PROYECTOS -->
+
+<section class="proyectos" id="proyectos">
+
+  <div class="proyectos-contenedor">
+
+    <h2>Nuestros proyectos.</h2>
+
+    <p class="proyectos-descripcion">
+
+      Cada proyecto representa una oportunidad para
+      innovar, crecer y transformar ideas en soluciones.
+
+      En Mangotex buscamos ampliar nuestros horizontes,
+      impulsando iniciativas que reflejen nuestro
+      compromiso con la calidad, la tecnología y
+      el desarrollo.
+
+      Conoce los proyectos que forman parte de nuestra
+      trayectoria hasta el día de hoy.
+
+    </p>
+
+    <div class="proyectos-grid" id="listaProyectos"></div>
+
+    <p class="proyectos-futuro">
+      Nuestra historia apenas comienza.
+    </p>
+
+  </div>
+
+</section>
+
 <footer>
 
   <strong>MANGOTEX</strong>
@@ -1450,6 +1713,103 @@ botonPublicidad.addEventListener("click", () => {
 
 </script>
 
+<script>
+
+/* BASE DE PROYECTOS MANGOTEX */
+
+const proyectosMangotex = [
+
+  {
+    nombre:"ROETRIM Solutions",
+
+    categoria:"TECNOLOGÍA Y SOFTWARE",
+
+    descripcion:
+      "Proyecto enfocado en la comercialización de software y soluciones tecnológicas.",
+
+    imagen:"Roetrim.png",
+
+    sitio:"https://roetrimsolutions.com",
+
+    color:"#397cff",
+
+    brillo:"rgba(57,124,255,.25)"
+  },
+
+  {
+    nombre:"GeoBruss",
+
+    categoria:"INGENIERÍA Y GEOLOGÍA",
+
+    descripcion:
+      "Proyecto dedicado a los servicios de ingeniería y geología, orientado al desarrollo de soluciones profesionales.",
+
+    imagen:"GeoBruss.png",
+
+    sitio:"https://geobruss.com",
+
+    color:"#34d399",
+
+    brillo:"rgba(52,211,153,.25)"
+  }
+
+];
+
+
+/* GENERACIÓN AUTOMÁTICA */
+
+const listaProyectos =
+  document.getElementById("listaProyectos");
+
+proyectosMangotex.forEach(proyecto => {
+
+  listaProyectos.innerHTML += `
+
+    <article class="proyecto-card"
+      style="
+        --color-proyecto:${proyecto.color};
+        --brillo-proyecto:${proyecto.brillo};
+      ">
+
+      <div class="proyecto-imagen">
+
+        <img
+          src="${proyecto.imagen}"
+          alt="${proyecto.nombre}"
+          loading="lazy"
+        >
+
+      </div>
+
+      <div class="proyecto-info">
+
+        <span class="proyecto-categoria">
+          ${proyecto.categoria}
+        </span>
+
+        <h3>${proyecto.nombre}</h3>
+
+        <p>${proyecto.descripcion}</p>
+
+        <a class="proyecto-boton"
+           href="${proyecto.sitio}"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          Visitar sitio web ↗
+
+        </a>
+
+      </div>
+
+    </article>
+
+  `;
+
+});
+
+</script>
+   
 </body>
 
 </html>
