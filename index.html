@@ -1386,6 +1386,38 @@ body::before{
   display:none;
 }
 
+/* ========================================
+   ANIMACIONES AL DESPLAZARSE
+======================================== */
+
+.revelar{
+  opacity:0;
+  transform:translateY(35px);
+
+  transition:
+    opacity .8s ease,
+    transform .8s cubic-bezier(.22,1,.36,1);
+
+  transition-delay:var(--retraso,0ms);
+}
+
+.revelar.revelado{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ACCESIBILIDAD */
+
+@media(prefers-reduced-motion:reduce){
+
+  .revelar{
+    opacity:1;
+    transform:none;
+    transition:none;
+  }
+
+}
+
 </style>
 
 </head>
@@ -2016,6 +2048,70 @@ document.querySelectorAll(".mascota-proyecto")
     observadorMascota.observe(mascota);
 
   });
+
+</script>
+
+<script>
+
+/* SISTEMA DE ANIMACIONES MANGOTEX */
+
+if("IntersectionObserver" in window){
+
+  const elementosAnimados = document.querySelectorAll(`
+    .apartado h2,
+    .apartado > p,
+    .caja-empresa,
+    .red-social,
+    .proyectos h2,
+    .proyectos-descripcion,
+    .proyecto-imagen,
+    .proyecto-info,
+    .proyectos-futuro,
+    .animar
+  `);
+
+  const observadorAnimaciones = new IntersectionObserver(
+    entradas => {
+
+      entradas.forEach(entrada => {
+
+        if(entrada.isIntersecting){
+
+          entrada.target.classList.add("revelado");
+
+          observadorAnimaciones.unobserve(
+            entrada.target
+          );
+
+        }
+
+      });
+
+    },
+    {threshold:0.1}
+  );
+
+  elementosAnimados.forEach(elemento => {
+
+    elemento.classList.add("revelar");
+
+    observadorAnimaciones.observe(elemento);
+
+  });
+
+  /* APARICIÓN CONSECUTIVA DE REDES */
+
+  document.querySelectorAll(".red-social")
+    .forEach((red, indice) => {
+
+      red.style.setProperty(
+        "--retraso",
+        `${indice * 100}ms`
+      );
+
+    });
+
+}
 
 </script>
    
