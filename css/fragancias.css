@@ -370,3 +370,166 @@
   }
 
 }
+
+/* =========================================
+   FRAGRANCE EXPERIENCE PLUS V2.0.5
+========================================= */
+
+/* BARRA DE DESPLAZAMIENTO PREMIUM */
+
+.fragancia-modal{
+  scrollbar-width:thin;
+  scrollbar-color:#383b45 #10131b;
+}
+
+.fragancia-modal::-webkit-scrollbar{
+  width:6px;
+}
+
+.fragancia-modal::-webkit-scrollbar-track{
+  background:#10131b;
+}
+
+.fragancia-modal::-webkit-scrollbar-thumb{
+  background:#383b45;
+  border-radius:20px;
+}
+
+.fragancia-modal::-webkit-scrollbar-thumb:hover{
+  background:var(--color-fragancia);
+}
+
+/* TRANSICIONES */
+
+.fragancia-medidas button,
+.fragancia-cerrar,
+.fragancia-comprar,
+.ver-fragancia{
+  transition:all .25s ease;
+}
+
+.fragancia-medidas button{
+  cursor:pointer;
+}
+
+.fragancia-medidas button:focus-visible{
+  outline:2px solid var(--color-fragancia);
+  outline-offset:3px;
+}
+
+.fragancia-medidas button.activa{
+  box-shadow:inset 0 0 18px
+    color-mix(in srgb, var(--color-fragancia) 12%, transparent);
+}
+
+.fragancia-cerrar{
+  cursor:pointer;
+}
+
+.ver-fragancia{
+  cursor:pointer;
+}
+
+@media(hover:hover){
+
+  .fragancia-medidas button:hover{
+    border-color:var(--color-fragancia);
+    transform:translateY(-2px);
+  }
+
+  .fragancia-cerrar:hover{
+    transform:rotate(90deg);
+  }
+
+  .fragancia-comprar:not(:disabled):hover{
+    filter:brightness(1.15);
+  }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+  .fragancia-modal *,
+  .ver-fragancia{
+    transition:none;
+    transform:none;
+  }
+
+}
+
+/* PIRÁMIDE OLFATIVA */
+
+.fragancia-piramide{
+  display:grid;
+  gap:10px;
+  margin:15px 0 25px;
+}
+
+.nota-olfativa{
+  display:flex;
+  align-items:center;
+  gap:15px;
+
+  padding:15px;
+
+  background:rgba(255,255,255,.035);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:14px;
+
+  transition:.25s ease;
+}
+
+.nota-olfativa:hover{
+  border-color:var(--color-fragancia);
+  background:rgba(255,255,255,.06);
+}
+
+.nota-icono{
+  display:grid;
+  place-items:center;
+
+  width:42px;
+  height:42px;
+  flex-shrink:0;
+
+  border-radius:12px;
+
+  color:var(--color-fragancia);
+  background:rgba(255,255,255,.06);
+
+  font-size:20px;
+}
+
+.nota-texto small{
+  display:block;
+
+  color:var(--color-fragancia);
+  font-size:10px;
+  letter-spacing:2px;
+
+  margin-bottom:5px;
+}
+
+.nota-texto p{
+  color:#d5d7df;
+  font-size:13px;
+  line-height:1.6;
+  margin:0;
+}
+
+/* CONCENTRACIÓN */
+
+.fragancia-concentracion{
+  display:inline-block;
+
+  padding:7px 13px;
+  margin:0 5px 15px;
+
+  color:var(--color-fragancia);
+
+  border:1px solid var(--color-fragancia);
+  border-radius:30px;
+
+  font-size:12px;
+  font-weight:600;
+}
