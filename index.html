@@ -855,6 +855,153 @@ nav{
 
 }
 
+/* PUBLICIDAD DESPLEGABLE */
+
+.publicidad-desplegable{
+  max-width:650px;
+  margin:40px auto 0;
+
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:20px;
+
+  background:rgba(255,255,255,.035);
+  backdrop-filter:blur(15px);
+
+  overflow:hidden;
+  transition:.4s;
+}
+
+.publicidad-desplegable:hover{
+  border-color:rgba(255,145,0,.4);
+
+  box-shadow:
+    0 0 35px rgba(255,145,0,.08);
+}
+
+.publicidad-toggle{
+  width:100%;
+  padding:20px;
+
+  display:flex;
+  align-items:center;
+  gap:18px;
+
+  background:transparent;
+  border:none;
+  color:white;
+
+  text-align:left;
+  cursor:pointer;
+}
+
+.publicidad-play{
+  display:grid;
+  place-items:center;
+
+  width:45px;
+  height:45px;
+  flex-shrink:0;
+
+  background:rgba(255,145,0,.12);
+  border:1px solid rgba(255,145,0,.3);
+  border-radius:12px;
+
+  color:var(--naranja);
+}
+
+.publicidad-texto{
+  flex:1;
+}
+
+.publicidad-texto strong{
+  display:block;
+  font-size:16px;
+}
+
+.publicidad-texto small{
+  display:block;
+  margin-top:5px;
+  color:#92959f;
+}
+
+.publicidad-flecha{
+  font-size:25px;
+  transition:transform .5s;
+}
+
+.publicidad-contenido{
+  display:grid;
+  grid-template-rows:0fr;
+  visibility:hidden;
+
+  transition:
+    grid-template-rows .6s ease,
+    visibility .6s;
+}
+
+.publicidad-interior{
+  min-height:0;
+  overflow:hidden;
+}
+
+.publicidad-interior video{
+  display:block;
+  width:calc(100% - 24px);
+  max-height:500px;
+  margin:0 12px 12px;
+
+  border-radius:14px;
+  background:#08090c;
+  object-fit:contain;
+}
+
+.publicidad-desplegable.abierto .publicidad-contenido{
+  grid-template-rows:1fr;
+  visibility:visible;
+}
+
+.publicidad-desplegable.abierto .publicidad-flecha{
+  transform:rotate(180deg);
+}
+
+/* AJUSTE DE ESPACIO EN PORTADA */
+
+.hero{
+  min-height:70vh;
+  padding:140px 25px 60px;
+}
+
+@media(max-width:1050px){
+  .hero{
+    min-height:auto;
+    padding:220px 20px 60px;
+  }
+}
+
+/* TEXTURA TECNOLÓGICA DEL FONDO */
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+
+  background-image:
+    linear-gradient(
+      rgba(255,255,255,.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255,255,255,.025) 1px,
+      transparent 1px
+    );
+
+  background-size:65px 65px;
+
+  pointer-events:none;
+  z-index:-1;
+}
+
 </style>
 
 </head>
@@ -943,30 +1090,52 @@ nav{
 
     </div>
 
+     <!-- PUBLICIDAD DESPLEGABLE -->
+
+<div class="publicidad-desplegable">
+
+  <button class="publicidad-toggle"
+          id="botonPublicidad"
+          aria-expanded="false"
+          aria-controls="cajonPublicidad">
+
+    <span class="publicidad-play">▶</span>
+
+    <span class="publicidad-texto">
+      <strong>Descubre Mangotex</strong>
+      <small>Más que una fragancia</small>
+    </span>
+
+    <span class="publicidad-flecha">⌄</span>
+
+  </button>
+
+  <div class="publicidad-contenido" id="cajonPublicidad">
+
+    <div class="publicidad-interior">
+
+      <video id="videoPublicidad"
+             controls
+             playsinline
+             preload="none">
+
+        <source src="Publicidad.mp4" type="video/mp4">
+
+      </video>
+
+    </div>
+
+  </div>
+
+</div>
+
   </div>
 
 </section>
 
 <!-- VIDEO PUBLICITARIO MANGOTEX -->
 
-<section class="publicidad">
 
-  <div class="video-marco">
-
-    <video id="videoPublicidad"
-           controls
-           muted
-           loop
-           playsinline
-           preload="metadata">
-
-      <source src="Publicidad.mp4" type="video/mp4">
-
-    </video>
-
-  </div>
-
-</section>
 
 <!-- SOBRE LA EMPRESA -->
 
@@ -1254,31 +1423,30 @@ window.addEventListener("scroll", () => {
 
 <script>
 
+const botonPublicidad =
+  document.getElementById("botonPublicidad");
+
+const cajonPublicidad =
+  document.querySelector(".publicidad-desplegable");
+
 const videoPublicidad =
   document.getElementById("videoPublicidad");
 
-const observadorVideo = new IntersectionObserver(
-  (entradas) => {
+botonPublicidad.addEventListener("click", () => {
 
-    entradas.forEach(entrada => {
+  const abierto =
+    cajonPublicidad.classList.toggle("abierto");
 
-      if(entrada.isIntersecting){
+  botonPublicidad.setAttribute(
+    "aria-expanded",
+    String(abierto)
+  );
 
-        videoPublicidad.play().catch(() => {});
+  if(!abierto){
+    videoPublicidad.pause();
+  }
 
-      }else{
-
-        videoPublicidad.pause();
-
-      }
-
-    });
-
-  },
-  {threshold:0.5}
-);
-
-observadorVideo.observe(videoPublicidad);
+});
 
 </script>
 
