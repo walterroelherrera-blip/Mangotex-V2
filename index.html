@@ -796,6 +796,65 @@ nav{
   }
 }
 
+/* VIDEO PUBLICITARIO */
+
+.publicidad{
+  max-width:1100px;
+  margin:0 auto;
+  padding:30px 25px 80px;
+}
+
+.video-marco{
+  position:relative;
+  padding:5px;
+  border-radius:26px;
+
+  background:linear-gradient(
+    135deg,
+    rgba(255,145,0,.5),
+    rgba(255,255,255,.05),
+    rgba(57,124,255,.5)
+  );
+
+  box-shadow:
+    -15px -10px 70px rgba(255,145,0,.12),
+    15px 10px 70px rgba(57,124,255,.12);
+
+  transition:.5s;
+}
+
+.video-marco video{
+  display:block;
+  width:100%;
+  max-height:650px;
+  object-fit:contain;
+  border-radius:21px;
+  background:#08090c;
+}
+
+.video-marco:hover{
+  box-shadow:
+    -15px -10px 90px rgba(255,145,0,.22),
+    15px 10px 90px rgba(57,124,255,.22);
+}
+
+@media(max-width:768px){
+
+  .publicidad{
+    padding:20px 15px 50px;
+  }
+
+  .video-marco{
+    padding:3px;
+    border-radius:18px;
+  }
+
+  .video-marco video{
+    border-radius:15px;
+  }
+
+}
+
 </style>
 
 </head>
@@ -883,6 +942,27 @@ nav{
       </a>
 
     </div>
+
+  </div>
+
+</section>
+
+<!-- VIDEO PUBLICITARIO MANGOTEX -->
+
+<section class="publicidad">
+
+  <div class="video-marco">
+
+    <video id="videoPublicidad"
+           controls
+           muted
+           loop
+           playsinline
+           preload="metadata">
+
+      <source src="Publicidad.mp4" type="video/mp4">
+
+    </video>
 
   </div>
 
@@ -1169,6 +1249,36 @@ window.addEventListener("scroll", () => {
   });
 
 });
+
+</script>
+
+<script>
+
+const videoPublicidad =
+  document.getElementById("videoPublicidad");
+
+const observadorVideo = new IntersectionObserver(
+  (entradas) => {
+
+    entradas.forEach(entrada => {
+
+      if(entrada.isIntersecting){
+
+        videoPublicidad.play().catch(() => {});
+
+      }else{
+
+        videoPublicidad.pause();
+
+      }
+
+    });
+
+  },
+  {threshold:0.5}
+);
+
+observadorVideo.observe(videoPublicidad);
 
 </script>
 
