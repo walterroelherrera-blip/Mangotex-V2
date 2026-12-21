@@ -99,8 +99,6 @@
      temporada: "Todo el año"
     },
 
-    },
-
     "MT-018": {
       aromas: ["Frutal", "Tropical", "Amaderado"],
       ocasion: "Salidas y reuniones",
