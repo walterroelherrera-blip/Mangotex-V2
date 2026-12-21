@@ -238,48 +238,60 @@
 
           ${datos ? `
 
-  <span class="fragancia-concentracion">
-    ${datos.concentracion}
-  </span>
+  ${datos.concentracion ? `
+    <span class="fragancia-concentracion">
+      ${datos.concentracion}
+    </span>
+  ` : ""}
 
-  <h4>Pirámide olfativa</h4>
+  ${datos.salida && datos.corazon && datos.fondo ? `
 
-  <div class="fragancia-piramide">
+    <h4>Pirámide olfativa</h4>
 
-    <div class="nota-olfativa">
+    <div class="fragancia-piramide">
 
-      <div class="nota-icono">✦</div>
+      ${[
+        ["✦", "NOTAS DE SALIDA", datos.salida],
+        ["◇", "NOTAS DE CORAZÓN", datos.corazon],
+        ["◈", "NOTAS DE FONDO", datos.fondo]
 
-      <div class="nota-texto">
-        <small>NOTAS DE SALIDA</small>
-        <p>${datos.salida.join(" · ")}</p>
-      </div>
+      ].map(([icono, titulo, notas]) => `
 
-    </div>
+        <div class="nota-olfativa">
 
-    <div class="nota-olfativa">
+          <div class="nota-icono">
+            ${icono}
+          </div>
 
-      <div class="nota-icono">◇</div>
+          <div class="nota-texto">
 
-      <div class="nota-texto">
-        <small>NOTAS DE CORAZÓN</small>
-        <p>${datos.corazon.join(" · ")}</p>
-      </div>
+            <small>${titulo}</small>
 
-    </div>
+            <p>${notas.join(" · ")}</p>
 
-    <div class="nota-olfativa">
+          </div>
 
-      <div class="nota-icono">◈</div>
+        </div>
 
-      <div class="nota-texto">
-        <small>NOTAS DE FONDO</small>
-        <p>${datos.fondo.join(" · ")}</p>
-      </div>
+      `).join("")}
 
     </div>
 
-  </div>
+  ` : ""}
+
+  ${datos.notas ? `
+
+    <h4>Composición olfativa</h4>
+
+    <div class="fragancia-aromas">
+
+      ${datos.notas.map(nota => `
+        <span>${nota}</span>
+      `).join("")}
+
+    </div>
+
+  ` : ""}
 
 ` : ""}
 
