@@ -1,0 +1,803 @@
+/* ========================================
+   MANGOTEX V2.1.0
+   ADMIN CENTER DESIGN SYSTEM
+======================================== */
+
+:root {
+  --fondo: #08090d;
+  --naranja: #ff9100;
+  --azul: #397cff;
+  --texto: #ffffff;
+  --secundario: #92959f;
+  --borde: rgba(255,255,255,.09);
+  --panel: rgba(17,19,27,.85);
+  --verde: #34d399;
+  --rojo: #ef4444;
+  --morado: #a78bfa;
+}
+
+/* CONFIGURACIÓN GENERAL */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+  min-height: 100vh;
+  overflow-x: hidden;
+  color-scheme: dark;
+  isolation: isolate;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--naranja);
+  outline-offset: 4px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* FONDO AMBIENTAL */
+
+.fondo-ambiental {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 5% 10%,
+      rgba(255,145,0,.13),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 95% 90%,
+      rgba(57,124,255,.16),
+      transparent 45%
+    );
+
+  animation: ambienteAdmin 12s ease-in-out infinite;
+}
+
+@keyframes ambienteAdmin {
+  0%, 100% {
+    opacity: .7;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ========================================
+   VERIFICACIÓN DE SESIÓN
+======================================== */
+
+.verificando-sesion {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+
+  background: var(--fondo);
+}
+
+.verificando-sesion h2 {
+  letter-spacing: 6px;
+}
+
+.verificando-sesion p {
+  color: var(--secundario);
+  font-size: 14px;
+}
+
+.spinner {
+  width: 65px;
+  height: 65px;
+  border: 3px solid rgba(255,255,255,.08);
+  border-top-color: var(--naranja);
+  border-bottom-color: var(--azul);
+  border-radius: 50%;
+
+  animation: girarAdmin 1.2s linear infinite;
+}
+
+@keyframes girarAdmin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ========================================
+   LOGIN
+======================================== */
+
+.login-panel {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 30px 20px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 38px;
+
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: 28px;
+
+  backdrop-filter: blur(20px);
+
+  box-shadow:
+    0 25px 80px rgba(0,0,0,.5),
+    0 0 45px rgba(255,145,0,.07);
+
+  animation: entradaAdmin .6s ease;
+}
+
+.login-logo {
+  display: block;
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  margin: 0 auto 25px;
+
+  filter: drop-shadow(
+    0 0 20px rgba(255,145,0,.25)
+  );
+}
+
+.etiqueta {
+  display: block;
+  color: var(--naranja);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.login-card > .etiqueta {
+  text-align: center;
+}
+
+.login-card h1 {
+  font-size: 36px;
+  text-align: center;
+  margin: 12px 0;
+}
+
+.login-card > p {
+  color: var(--secundario);
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+#loginForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+label {
+  font-size: 13px;
+  color: #d5d7df;
+}
+
+/* CAMPOS DE TEXTO */
+
+input,
+select {
+  width: 100%;
+  min-width: 0;
+  padding: 14px 16px;
+
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+
+  color: white;
+  outline: none;
+
+  transition:
+    border-color .25s,
+    box-shadow .25s;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--naranja);
+  box-shadow: 0 0 15px rgba(255,145,0,.12);
+}
+
+input::placeholder {
+  color: #777b87;
+}
+
+/* BOTONES */
+
+.btn-primary {
+  padding: 15px 20px;
+  border: none;
+  border-radius: 12px;
+
+  background: linear-gradient(
+    135deg,
+    #ffb347,
+    #ff8500
+  );
+
+  color: #08090d;
+  font-weight: 700;
+
+  transition:
+    transform .25s,
+    box-shadow .25s;
+}
+
+#loginForm .btn-primary {
+  margin-top: 10px;
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 0 25px rgba(255,145,0,.25);
+}
+
+.separador {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 25px 0;
+
+  color: var(--secundario);
+  font-size: 12px;
+}
+
+.separador::before,
+.separador::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--borde);
+}
+
+.btn-google {
+  width: 100%;
+  padding: 14px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  background: rgba(255,255,255,.05);
+
+  color: white;
+  font-weight: 600;
+  transition: .25s;
+}
+
+.btn-google:hover:not(:disabled) {
+  background: rgba(255,255,255,.1);
+  border-color: rgba(255,255,255,.25);
+}
+
+.google-icon {
+  font-size: 22px;
+  font-weight: 800;
+  color: #4285f4;
+}
+
+#mensajeLogin {
+  min-height: 22px;
+  margin-top: 18px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+#mensajeLogin.error {
+  color: var(--rojo);
+}
+
+#mensajeLogin.exito {
+  color: var(--verde);
+}
+
+.volver {
+  display: block;
+  text-align: center;
+  margin-top: 20px;
+  color: var(--secundario);
+  font-size: 13px;
+}
+
+.volver:hover {
+  color: var(--naranja);
+}
+
+/* ========================================
+   ESTRUCTURA ADMINISTRATIVA
+======================================== */
+
+.admin-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+/* MENÚ LATERAL */
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+
+  display: flex;
+  flex-direction: column;
+  padding: 25px 18px;
+
+  background: rgba(13,15,22,.85);
+  border-right: 1px solid var(--borde);
+  backdrop-filter: blur(20px);
+}
+
+.sidebar-marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 50px;
+}
+
+.sidebar-marca img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.sidebar-marca strong {
+  display: block;
+  font-size: 17px;
+  letter-spacing: 2px;
+}
+
+.sidebar-marca small {
+  color: var(--secundario);
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.sidebar-etiqueta {
+  color: var(--secundario);
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin: 0 12px 15px;
+}
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.menu-item {
+  width: 100%;
+  padding: 14px 16px;
+
+  text-align: left;
+  color: #aeb1bd;
+  font-size: 14px;
+
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+
+  transition: .25s;
+}
+
+.menu-item:hover {
+  color: white;
+  background: rgba(255,255,255,.04);
+}
+
+.menu-item.activo {
+  color: var(--naranja);
+  background: rgba(255,145,0,.09);
+  border-color: rgba(255,145,0,.2);
+}
+
+.sidebar-inferior {
+  margin-top: auto;
+  padding-top: 35px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.sidebar-inferior a,
+.sidebar-inferior button {
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  text-align: left;
+}
+
+.sidebar-inferior a {
+  color: #b5b8c2;
+}
+
+.sidebar-inferior a:hover {
+  background: rgba(255,255,255,.05);
+}
+
+#cerrarSesion {
+  color: var(--rojo);
+  background: rgba(239,68,68,.06);
+  border: 1px solid rgba(239,68,68,.15);
+}
+
+#cerrarSesion:hover {
+  background: rgba(239,68,68,.15);
+}
+
+.sidebar-inferior small {
+  text-align: center;
+  font-size: 10px;
+  color: var(--secundario);
+}
+
+/* ========================================
+   CONTENIDO PRINCIPAL
+======================================== */
+
+.admin-contenido {
+  min-width: 0;
+  padding: 35px;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+
+  padding-bottom: 25px;
+  margin-bottom: 35px;
+  border-bottom: 1px solid var(--borde);
+}
+
+.admin-header h1 {
+  font-size: 32px;
+  margin-top: 8px;
+}
+
+.admin-usuario {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  max-width: 100%;
+  padding: 12px 18px;
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  background: rgba(255,255,255,.03);
+}
+
+.admin-usuario strong {
+  display: block;
+  font-size: 13px;
+}
+
+.admin-usuario small {
+  display: block;
+  color: var(--secundario);
+  font-size: 11px;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+
+.estado-conexion {
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--secundario);
+}
+
+.estado-conexion.conectado {
+  background: var(--verde);
+  box-shadow: 0 0 12px var(--verde);
+}
+
+/* SECCIONES */
+
+.admin-seccion {
+  animation: entradaAdmin .45s ease;
+}
+
+.admin-seccion > h2 {
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.admin-seccion > p {
+  color: var(--secundario);
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+/* BIENVENIDA */
+
+.bienvenida {
+  padding: 35px;
+  border-radius: 24px;
+  border: 1px solid var(--borde);
+
+  background: linear-gradient(
+    125deg,
+    rgba(255,145,0,.09),
+    rgba(255,255,255,.025),
+    rgba(57,124,255,.09)
+  );
+
+  margin-bottom: 30px;
+}
+
+.bienvenida h2 {
+  font-size: clamp(25px, 4vw, 40px);
+  margin: 15px 0;
+}
+
+.bienvenida p {
+  color: #b5b8c2;
+  line-height: 1.7;
+}
+
+/* ESTADÍSTICAS */
+
+.estadisticas-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.estadistica-card {
+  padding: 25px;
+  border: 1px solid var(--borde);
+  border-radius: 20px;
+  background: rgba(255,255,255,.035);
+
+  transition: .3s;
+}
+
+.estadistica-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255,255,255,.2);
+}
+
+.estadistica-card span {
+  display: block;
+  color: var(--secundario);
+  font-size: 13px;
+}
+
+.estadistica-card strong {
+  display: block;
+  font-size: 40px;
+  margin-top: 15px;
+}
+
+.estadistica-card.disponible strong {
+  color: var(--verde);
+}
+
+.estadistica-card.agotado strong {
+  color: var(--rojo);
+}
+
+.estadistica-card.proximamente strong {
+  color: var(--morado);
+}
+
+/* ========================================
+   PRODUCTOS E INVENTARIO
+======================================== */
+
+#buscarProductoAdmin {
+  max-width: 450px;
+  margin-bottom: 25px;
+}
+
+#listaProductosAdmin,
+#listaInventario,
+#listaHistorial {
+  display: grid;
+  gap: 16px;
+}
+
+.producto-admin,
+.inventario-card,
+.historial-card,
+.configuracion-card {
+  padding: 24px;
+  border: 1px solid var(--borde);
+  border-radius: 18px;
+  background: rgba(255,255,255,.035);
+}
+
+.configuracion-card p {
+  padding: 14px 0;
+  color: #b5b8c2;
+  border-bottom: 1px solid var(--borde);
+  overflow-wrap: anywhere;
+}
+
+.configuracion-card p:last-child {
+  border-bottom: none;
+}
+
+/* ANIMACIONES */
+
+@keyframes entradaAdmin {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================
+   ADAPTACIÓN A TABLETAS
+======================================== */
+
+@media (max-width: 1150px) {
+
+  .estadisticas-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-contenido {
+    padding: 25px;
+  }
+
+}
+
+/* ========================================
+   ADAPTACIÓN A CELULARES
+======================================== */
+
+@media (max-width: 768px) {
+
+  .admin-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sidebar {
+    position: relative;
+    height: auto;
+    padding: 18px;
+    border-right: none;
+    border-bottom: 1px solid var(--borde);
+  }
+
+  .sidebar-marca {
+    margin-bottom: 20px;
+  }
+
+  .sidebar-menu {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+
+  .menu-item {
+    width: auto;
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 12px;
+  }
+
+  .sidebar-inferior {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    padding-top: 15px;
+  }
+
+  .sidebar-inferior small {
+    margin-left: auto;
+  }
+
+  .admin-contenido {
+    padding: 20px 15px;
+  }
+
+  .admin-header h1 {
+    font-size: 26px;
+  }
+
+  .bienvenida {
+    padding: 24px;
+  }
+
+  .estadisticas-grid {
+    gap: 12px;
+  }
+
+  .estadistica-card {
+    padding: 18px;
+  }
+
+  .estadistica-card strong {
+    font-size: 32px;
+  }
+
+  .login-card {
+    padding: 28px 22px;
+  }
+
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+}
