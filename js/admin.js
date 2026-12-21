@@ -6,6 +6,11 @@
 import { auth, db } from "./firebase.js";
 
 import {
+  iniciarGestionProductos,
+  detenerGestionProductos
+} from "./gestion-productos.js?v=2.1.1";
+
+import {
   GoogleAuthProvider,
   signInWithPopup,
   signInWithEmailAndPassword,
@@ -102,6 +107,8 @@ function bloquearBotones(bloqueado) {
 ======================================== */
 
 function mostrarLogin() {
+   
+detenerGestionProductos();
 
   verificandoSesion.hidden = true;
   adminPanel.hidden = true;
@@ -117,6 +124,8 @@ function mostrarLogin() {
 }
 
 function mostrarVerificacion() {
+
+detenerGestionProductos();
 
   verificandoSesion.hidden = false;
   loginPanel.hidden = true;
@@ -144,6 +153,8 @@ function mostrarAdmin(usuario, datos) {
   mostrarMensaje("");
 
   abrirSeccion("dashboard");
+
+  iniciarGestionProductos(usuario); 
 
 }
 
