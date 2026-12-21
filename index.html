@@ -595,6 +595,179 @@ footer strong{
 
 }
 
+/* NAVBAR AMPLIADO */
+
+nav{
+  max-width:1450px;
+}
+
+.nav-links{
+  align-items:center;
+  gap:5px;
+}
+
+.nav-links a{
+  padding:10px 14px;
+}
+
+.nav-links .nav-mercado{
+  background:linear-gradient(135deg,#ffb347,#ff8500);
+  color:#08090c;
+  font-weight:700;
+  box-shadow:0 0 20px rgba(255,145,0,.2);
+}
+
+.nav-links .nav-mercado:hover{
+  background:#ffae42;
+  box-shadow:0 0 30px rgba(255,145,0,.4);
+}
+
+/* APARTADOS EMPRESARIALES */
+
+.apartado{
+  max-width:1250px;
+  margin:auto;
+  padding:70px 25px;
+}
+
+.apartado-etiqueta{
+  color:var(--naranja);
+  font-size:12px;
+  letter-spacing:4px;
+  margin-bottom:15px;
+}
+
+.apartado h2{
+  font-size:clamp(30px,5vw,48px);
+  margin-bottom:25px;
+  color:white;
+}
+
+.apartado p{
+  color:#b5b8c2;
+  line-height:1.9;
+  margin-bottom:15px;
+}
+
+.caja-empresa{
+  padding:40px;
+  border-radius:25px;
+  background:rgba(255,255,255,.035);
+  border:1px solid rgba(255,255,255,.10);
+  backdrop-filter:blur(15px);
+  transition:.4s;
+}
+
+.caja-empresa:hover{
+  border-color:rgba(255,145,0,.35);
+}
+
+/* REDES SOCIALES */
+
+.redes-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.red-social{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:15px;
+
+  padding:30px 15px;
+  border-radius:20px;
+
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.09);
+
+  color:white;
+  text-decoration:none;
+  transition:.4s;
+}
+
+.red-social img{
+  width:45px;
+  height:45px;
+  object-fit:contain;
+}
+
+.red-social:hover{
+  transform:translateY(-6px);
+  border-color:var(--naranja);
+  box-shadow:0 0 25px rgba(255,145,0,.12);
+}
+
+.red-social small{
+  color:#aaa;
+}
+
+/* CONTACTO */
+
+.contacto-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
+
+.contacto-grid a{
+  color:white;
+  text-decoration:none;
+}
+
+.contacto-grid a:hover{
+  color:var(--naranja);
+}
+
+/* ADAPTACIÓN */
+
+@media(max-width:1050px){
+
+  nav{
+    flex-direction:column;
+    gap:10px;
+  }
+
+  .nav-links{
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+  .nav-links a{
+    font-size:12px;
+    padding:8px 10px;
+  }
+
+  html{
+    scroll-padding-top:200px;
+  }
+
+  .hero{
+    padding-top:220px;
+  }
+}
+
+@media(max-width:768px){
+
+  .redes-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .contacto-grid{
+    grid-template-columns:1fr;
+  }
+
+  .caja-empresa{
+    padding:25px;
+  }
+
+  .apartado{
+    padding:40px 20px;
+  }
+}
+
 </style>
 
 </head>
@@ -621,23 +794,23 @@ footer strong{
 
   </a>
 
-  <div class="nav-links">
+<div class="nav-links">
 
-    <a href="#inicio" class="active">
-      Inicio
-    </a>
+  <a href="#inicio" class="active">Inicio</a>
 
-    <a href="#mercado">
-      Mercado
-    </a>
+  <a href="#empresa">Empresa</a>
 
-    <a href="#panel">
-      Panel Personal
-    </a>
+  <a href="#origen">Origen</a>
 
-  </div>
+  <a href="#redes">Redes</a>
 
-</nav>
+  <a href="#contacto">Contacto</a>
+
+  <a href="#panel">Personal</a>
+
+  <a href="#mercado" class="nav-mercado">Mercado</a>
+
+</div>
 
 <!-- ======================================
      PORTADA PRINCIPAL
@@ -776,6 +949,226 @@ footer strong{
      PIE DE PÁGINA
 ======================================= -->
 
+<!-- SOBRE LA EMPRESA -->
+
+<section class="apartado" id="empresa">
+
+  <div class="apartado-etiqueta">
+    01 / NUESTRA IDENTIDAD
+  </div>
+
+  <h2>Sobre Mangotex.</h2>
+
+  <div class="caja-empresa">
+
+    <p>
+      Mangotex es un proyecto emprendedor comprometido
+      con la calidad, la innovación y la evolución constante.
+    </p>
+
+    <p>
+      Desde nuestros inicios, nuestro objetivo ha sido
+      ofrecer productos de calidad con una visión moderna
+      y una identidad propia.
+    </p>
+
+    <p>
+      Buscamos destacar por nuestro compromiso,
+      creatividad y atención hacia nuestros clientes.
+    </p>
+
+    <p>
+      Nuestra meta es convertirnos en una marca
+      reconocida a nivel nacional.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- ORIGEN -->
+
+<section class="apartado" id="origen">
+
+  <div class="apartado-etiqueta">
+    02 / NUESTRA HISTORIA
+  </div>
+
+  <h2>¿Cómo surgió Mangotex?</h2>
+
+  <div class="caja-empresa">
+
+    <p>
+      Todo comenzó con un grupo de jóvenes con mentalidad
+      emprendedora y el deseo de construir algo propio.
+    </p>
+
+    <p>
+      Lo que inició como una pequeña idea fue tomando
+      forma hasta convertirse en Mangotex.
+    </p>
+
+    <p>
+      Hoy continuamos creciendo, desarrollando nuevas
+      ideas y trabajando para alcanzar nuestros objetivos.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- REDES SOCIALES -->
+
+<section class="apartado" id="redes">
+
+  <div class="apartado-etiqueta">
+    03 / COMUNIDAD
+  </div>
+
+  <h2>Conecta con nosotros.</h2>
+
+  <p>
+    Descubre nuestras novedades, lanzamientos
+    y contenido oficial.
+  </p>
+
+  <div class="redes-grid">
+
+    <!-- FACEBOOK -->
+
+    <a class="red-social"
+       href="https://www.facebook.com/profile.php?id=61590802885655"
+       target="_blank" rel="noopener noreferrer">
+
+      <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="">
+
+      <strong>Facebook</strong>
+      <small>Mangotex</small>
+
+    </a>
+
+    <!-- INSTAGRAM -->
+
+    <a class="red-social"
+       href="https://www.instagram.com/mango.tex/"
+       target="_blank" rel="noopener noreferrer">
+
+      <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="">
+
+      <strong>Instagram</strong>
+      <small>@mango.tex</small>
+
+    </a>
+
+    <!-- TIKTOK -->
+
+    <a class="red-social"
+       href="https://www.tiktok.com/@mangotex"
+       target="_blank" rel="noopener noreferrer">
+
+      <img src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png" alt="">
+
+      <strong>TikTok</strong>
+      <small>@mangotex</small>
+
+    </a>
+
+    <!-- X -->
+
+    <a class="red-social"
+       href="https://x.com/mangotex081"
+       target="_blank" rel="noopener noreferrer">
+
+      <img src="https://cdn-icons-png.flaticon.com/512/5968/5968830.png" alt="">
+
+      <strong>X</strong>
+      <small>@mangotex081</small>
+
+    </a>
+
+    <!-- YOUTUBE -->
+
+    <a class="red-social"
+       href="https://www.youtube.com/@MangoTex-MT"
+       target="_blank" rel="noopener noreferrer">
+
+      <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="">
+
+      <strong>YouTube</strong>
+      <small>@MangoTex-MT</small>
+
+    </a>
+
+    <!-- WHATSAPP -->
+
+    <a class="red-social"
+       href="https://whatsapp.com/channel/0029VbChLc7JP216var3lB1x"
+       target="_blank" rel="noopener noreferrer">
+
+      <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="">
+
+      <strong>WhatsApp</strong>
+      <small>Canal oficial</small>
+
+    </a>
+
+  </div>
+
+</section>
+
+<!-- CONTACTO -->
+
+<section class="apartado" id="contacto">
+
+  <div class="apartado-etiqueta">
+    04 / ATENCIÓN AL CLIENTE
+  </div>
+
+  <h2>Estamos para atenderte.</h2>
+
+  <p>
+    ¿Tienes alguna duda sobre nuestros productos?
+    Ponte en contacto con nosotros.
+  </p>
+
+  <div class="contacto-grid">
+
+    <div class="caja-empresa">
+
+      <div class="icono">✉</div>
+
+      <h3>Correo empresarial</h3>
+
+      <br>
+
+      <a href="mailto:mangotex081@gmail.com">
+        mangotex081@gmail.com
+      </a>
+
+    </div>
+
+    <div class="caja-empresa">
+
+      <div class="icono">◈</div>
+
+      <h3>Atención al cliente</h3>
+
+      <br>
+
+      <p>
+        Contáctanos a través de nuestras redes oficiales.
+      </p>
+
+      <a href="#redes">
+        Ver redes sociales →
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
 <footer>
 
   <strong>MANGOTEX</strong>
@@ -798,6 +1191,47 @@ footer strong{
   alt=""
   aria-hidden="true"
 >
+
+<script>
+
+const enlacesNav = document.querySelectorAll(".nav-links a");
+
+window.addEventListener("scroll", () => {
+
+  let apartadoActual = "inicio";
+
+  enlacesNav.forEach(enlace => {
+
+    const apartado = document.querySelector(
+      enlace.getAttribute("href")
+    );
+
+    if(apartado){
+
+      const posicion = apartado.getBoundingClientRect();
+
+      if(posicion.top <= 220 && posicion.bottom > 220){
+
+        apartadoActual = apartado.id;
+
+      }
+
+    }
+
+  });
+
+  enlacesNav.forEach(enlace => {
+
+    enlace.classList.toggle(
+      "active",
+      enlace.getAttribute("href") === "#" + apartadoActual
+    );
+
+  });
+
+});
+
+</script>
 
 </body>
 
