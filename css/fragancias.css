@@ -1,0 +1,372 @@
+/* =========================================
+   MANGOTEX FRAGRANCE EXPERIENCE
+========================================= */
+
+.producto-imagen[data-accion="detalles"]{
+  cursor:pointer;
+}
+
+.ver-fragancia{
+  align-self:flex-start;
+  background:none;
+  border:none;
+  color:var(--color-producto);
+  font-size:12px;
+  padding:5px 0;
+  margin-bottom:12px;
+  text-align:left;
+}
+
+.ver-fragancia:hover{
+  text-decoration:underline;
+}
+
+/* VENTANA */
+
+.fragancia-modal{
+  --color-fragancia:#ff9100;
+
+  position:fixed;
+  inset:0;
+
+  width:min(950px,94vw);
+  max-width:94vw;
+  max-height:90dvh;
+
+  margin:auto;
+  padding:0;
+
+  background:#10131b;
+  color:white;
+
+  border:1px solid var(--color-fragancia);
+  border-radius:28px;
+
+  overflow:auto;
+
+  box-shadow:0 25px 100px rgba(0,0,0,.65);
+}
+
+.fragancia-modal[open]{
+  animation:entradaFragancia .35s ease;
+}
+
+.fragancia-modal::backdrop{
+  background:rgba(0,0,0,.78);
+  backdrop-filter:blur(12px);
+}
+
+@keyframes entradaFragancia{
+  from{
+    opacity:0;
+    transform:translateY(20px) scale(.96);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+}
+
+.fragancia-contenido{
+  position:relative;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+}
+
+/* CERRAR */
+
+.fragancia-cerrar{
+  position:absolute;
+  top:15px;
+  right:15px;
+  z-index:10;
+
+  width:42px;
+  height:42px;
+
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.15);
+
+  background:#171a24;
+  color:white;
+}
+
+.fragancia-cerrar:hover{
+  background:#303440;
+}
+
+/* ESCENARIO VISUAL */
+
+.fragancia-visual{
+  position:relative;
+  isolation:isolate;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  min-height:450px;
+  padding:35px;
+
+  background:#090b11;
+  overflow:hidden;
+}
+
+.fragancia-visual::before{
+  content:"";
+  position:absolute;
+  inset:5%;
+
+  background:radial-gradient(
+    circle,
+    var(--color-fragancia),
+    transparent 65%
+  );
+
+  opacity:.24;
+  filter:blur(35px);
+  z-index:-1;
+}
+
+.fragancia-visual img{
+  width:100%;
+  object-fit:contain;
+
+  filter:drop-shadow(
+    0 25px 25px rgba(0,0,0,.45)
+  );
+}
+
+.fragancia-coleccion{
+  position:absolute;
+  top:25px;
+  left:25px;
+
+  font-size:10px;
+  letter-spacing:3px;
+  color:var(--color-fragancia);
+}
+
+/* INFORMACIÓN */
+
+.fragancia-informacion{
+  padding:45px 30px 30px;
+}
+
+.fragancia-marca{
+  color:var(--color-fragancia);
+  text-transform:uppercase;
+
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:3px;
+}
+
+.fragancia-informacion h2{
+  font-size:clamp(26px,4vw,38px);
+  line-height:1.15;
+  margin:12px 0;
+}
+
+.fragancia-descripcion{
+  color:#a0a5b5;
+  line-height:1.7;
+  margin-bottom:15px;
+}
+
+.fragancia-genero{
+  display:inline-block;
+
+  padding:7px 13px;
+  margin-bottom:25px;
+
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:30px;
+
+  font-size:12px;
+  text-transform:capitalize;
+}
+
+.fragancia-informacion h4{
+  font-size:14px;
+  margin-bottom:12px;
+}
+
+/* AROMAS */
+
+.fragancia-aromas{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+
+  margin-bottom:25px;
+}
+
+.fragancia-aromas span{
+  padding:8px 12px;
+
+  color:var(--color-fragancia);
+
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--color-fragancia);
+  border-radius:30px;
+
+  font-size:12px;
+}
+
+/* DATOS */
+
+.fragancia-datos{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+
+  margin-bottom:25px;
+}
+
+.fragancia-datos div{
+  background:rgba(255,255,255,.035);
+  border:1px solid rgba(255,255,255,.08);
+
+  padding:15px;
+  border-radius:14px;
+}
+
+.fragancia-datos small{
+  display:block;
+
+  font-size:9px;
+  color:#a0a5b5;
+  letter-spacing:1px;
+
+  margin-bottom:10px;
+}
+
+.fragancia-datos strong{
+  font-size:13px;
+}
+
+/* PRESENTACIONES */
+
+.fragancia-medidas{
+  display:flex;
+  gap:12px;
+  margin-bottom:20px;
+}
+
+.fragancia-medidas button{
+  flex:1;
+  padding:15px;
+
+  background:rgba(255,255,255,.04);
+  color:white;
+
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:13px;
+
+  font-weight:700;
+}
+
+.fragancia-medidas button small{
+  display:block;
+  font-size:12px;
+  margin-top:6px;
+  color:#a0a5b5;
+}
+
+.fragancia-medidas button.activa{
+  border-color:var(--color-fragancia);
+  color:var(--color-fragancia);
+
+  background:rgba(255,255,255,.07);
+}
+
+/* PRECIO Y COMPRA */
+
+.fragancia-precio{
+  font-size:36px;
+  font-weight:750;
+  margin-bottom:10px;
+}
+
+.fragancia-precio small{
+  font-size:12px;
+  color:#a0a5b5;
+}
+
+.fragancia-stock{
+  font-size:12px;
+  margin-bottom:18px;
+}
+
+.fragancia-stock.disponible{
+  color:#34d399;
+}
+
+.fragancia-stock.agotado{
+  color:#f87171;
+}
+
+.fragancia-comprar{
+  width:100%;
+  padding:16px;
+
+  background:linear-gradient(
+    135deg,
+    #ff9100,
+    #ffc36b
+  );
+
+  color:#08090d;
+  border:none;
+  border-radius:13px;
+
+  font-weight:750;
+}
+
+.fragancia-comprar:disabled{
+  background:#252832;
+  color:#9296a1;
+  cursor:not-allowed;
+}
+
+/* CELULARES */
+
+@media(max-width:700px){
+
+  .fragancia-modal{
+    border-radius:20px;
+  }
+
+  .fragancia-contenido{
+    grid-template-columns:1fr;
+  }
+
+  .fragancia-visual{
+    min-height:0;
+    height:280px;
+    padding:25px;
+  }
+
+  .fragancia-visual img{
+    height:100%;
+  }
+
+  .fragancia-informacion{
+    padding:25px 20px;
+  }
+
+  .fragancia-coleccion{
+    font-size:8px;
+    letter-spacing:2px;
+  }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+  .fragancia-modal[open]{
+    animation:none;
+  }
+
+}
