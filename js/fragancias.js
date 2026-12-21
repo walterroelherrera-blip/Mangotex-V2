@@ -183,6 +183,8 @@
 
     const p = productoActual;
 
+   const datos = DATOS_FRAGANCIAS[p.id] || null;
+
     const perfil = perfiles[p.id] || {
       aromas: [],
       ocasion: "Por definir",
@@ -232,7 +234,56 @@
             ${p.genero}
           </div>
 
+          ${datos ? `
+
+  <span class="fragancia-concentracion">
+    ${datos.concentracion}
+  </span>
+
+  <h4>Pirámide olfativa</h4>
+
+  <div class="fragancia-piramide">
+
+    <div class="nota-olfativa">
+
+      <div class="nota-icono">✦</div>
+
+      <div class="nota-texto">
+        <small>NOTAS DE SALIDA</small>
+        <p>${datos.salida.join(" · ")}</p>
+      </div>
+
+    </div>
+
+    <div class="nota-olfativa">
+
+      <div class="nota-icono">◇</div>
+
+      <div class="nota-texto">
+        <small>NOTAS DE CORAZÓN</small>
+        <p>${datos.corazon.join(" · ")}</p>
+      </div>
+
+    </div>
+
+    <div class="nota-olfativa">
+
+      <div class="nota-icono">◈</div>
+
+      <div class="nota-texto">
+        <small>NOTAS DE FONDO</small>
+        <p>${datos.fondo.join(" · ")}</p>
+      </div>
+
+    </div>
+
+  </div>
+
+` : ""}
+
           <h4>Perfil aromático</h4>
+
+          
 
           <div class="fragancia-aromas">
 
