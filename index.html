@@ -137,27 +137,43 @@ nav{
   font-weight:800;
   letter-spacing:-5px;
   line-height:1.1;
+  color:#ffffff;
 
-  background:linear-gradient(
-    110deg,
-    #ffffff,
-    #ffffff,
-    #ffae42,
-    #6396ff
-  );
+  text-shadow:
+    0 0 10px rgba(255,255,255,.8),
+    0 0 30px rgba(255,255,255,.4),
+    0 0 60px rgba(255,145,0,.25);
 
-  background-clip:text;
-  -webkit-background-clip:text;
-  color:transparent;
+  animation:brilloMangotex 4s ease-in-out infinite;
+}
+
+@keyframes brilloMangotex{
+  0%,100%{
+    text-shadow:
+      0 0 10px rgba(255,255,255,.8),
+      0 0 30px rgba(255,255,255,.4),
+      0 0 60px rgba(255,145,0,.25);
+  }
+
+  50%{
+    text-shadow:
+      0 0 20px rgba(255,255,255,.9),
+      0 0 45px rgba(255,255,255,.5),
+      0 0 80px rgba(255,145,0,.4);
+  }
 }
 
 .lema{
   font-size:clamp(16px,3vw,25px);
-  color:#d5d5d5;
+  color:#ffffff;
   letter-spacing:4px;
   margin-top:20px;
-}
+  font-weight:500;
 
+  text-shadow:
+    0 0 8px rgba(255,255,255,.8),
+    0 0 20px rgba(255,255,255,.4);
+}
 .descripcion{
   max-width:580px;
   margin:25px auto;
