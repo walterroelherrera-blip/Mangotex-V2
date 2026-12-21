@@ -367,168 +367,346 @@ a{
 }
 
 /* =========================================
-   TARJETAS DE PERFUMES
+   TARJETAS PREMIUM - MANGOTEX V2.0.2
 ========================================= */
 
 .producto-card{
+  --color-producto:#ff9100;
+
   position:relative;
+  isolation:isolate;
 
   display:flex;
   flex-direction:column;
 
+  min-width:0;
+
   background:linear-gradient(
-    145deg,
-    #141822,
-    #0d1017
+    155deg,
+    #171b25,
+    #10131b 55%,
+    #0b0d13
   );
 
-  border:1px solid var(--borde);
-  border-radius:24px;
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:26px;
   overflow:hidden;
 
+  box-shadow:0 10px 30px rgba(0,0,0,.22);
+
   transition:
-    transform .35s,
-    border-color .35s,
-    box-shadow .35s;
+    transform .4s ease,
+    border-color .4s ease,
+    box-shadow .4s ease;
 }
 
-@media(hover:hover){
+/* ILUMINACIÓN SUPERIOR */
 
-  .producto-card:hover{
-    transform:translateY(-7px);
-    border-color:rgba(255,145,0,.4);
-    box-shadow:0 15px 40px rgba(0,0,0,.35);
-  }
+.producto-card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:15%;
+  width:70%;
+  height:1px;
 
+  background:linear-gradient(
+    90deg,
+    transparent,
+    var(--color-producto),
+    transparent
+  );
+
+  opacity:.65;
+  pointer-events:none;
+  z-index:3;
 }
+
+/* ESCENARIO DEL PERFUME */
 
 .producto-imagen{
   position:relative;
+  isolation:isolate;
+
   aspect-ratio:1/1;
 
   display:flex;
   align-items:center;
   justify-content:center;
 
-  padding:30px;
+  padding:15px;
+  overflow:hidden;
 
   background:radial-gradient(
-    circle,
-    rgba(255,255,255,.07),
-    transparent 70%
+    ellipse at 50% 60%,
+    rgba(255,255,255,.04),
+    transparent 75%
   );
 }
 
+/* RESPLANDOR INDIVIDUAL */
+
+.producto-imagen::before{
+  content:"";
+
+  position:absolute;
+  width:85%;
+  height:85%;
+
+  background:radial-gradient(
+    circle,
+    var(--color-producto),
+    transparent 70%
+  );
+
+  opacity:.17;
+
+  filter:blur(22px);
+  pointer-events:none;
+  z-index:-1;
+
+  transition:
+    opacity .45s ease,
+    transform .45s ease;
+}
+
+/* BASE ILUMINADA */
+
+.producto-imagen::after{
+  content:"";
+
+  position:absolute;
+  bottom:8%;
+  left:20%;
+
+  width:60%;
+  height:10%;
+
+  background:var(--color-producto);
+  filter:blur(25px);
+
+  opacity:.12;
+  z-index:-1;
+  pointer-events:none;
+}
+
+/* FOTOGRAFÍA */
+
 .producto-imagen img{
+  position:relative;
+
   width:100%;
   height:100%;
+
   object-fit:contain;
 
-  filter:drop-shadow(0 15px 20px rgba(0,0,0,.4));
+  filter:drop-shadow(
+    0 15px 18px rgba(0,0,0,.45)
+  );
 
-  transition:transform .4s;
+  transition:transform .5s ease;
 }
 
-@media(hover:hover){
-
-  .producto-card:hover .producto-imagen img{
-    transform:scale(1.07);
-  }
-
-}
+/* ETIQUETAS */
 
 .producto-etiqueta{
   position:absolute;
   top:15px;
   left:15px;
-  z-index:2;
+  z-index:5;
 
-  padding:7px 12px;
+  padding:8px 13px;
 
-  background:var(--naranja);
-  color:#08090d;
+  background:rgba(10,12,18,.85);
+  color:white;
 
+  border:1px solid rgba(255,255,255,.15);
   border-radius:50px;
+
+  backdrop-filter:blur(12px);
+
   font-size:10px;
-  font-weight:800;
-  letter-spacing:1px;
+  font-weight:700;
+  letter-spacing:1.5px;
 }
+
+/* INFORMACIÓN */
 
 .producto-info{
   display:flex;
   flex-direction:column;
   flex:1;
-  padding:22px;
+
+  padding:23px;
+
+  border-top:1px solid rgba(255,255,255,.05);
 }
 
 .producto-marca{
-  color:var(--secundario);
-  font-size:11px;
-  letter-spacing:2px;
+  color:var(--color-producto);
+
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:2.5px;
+
   text-transform:uppercase;
 }
 
 .producto-info h3{
-  font-size:21px;
+  font-size:22px;
+  font-weight:650;
+
   margin:10px 0;
+
+  line-height:1.25;
   overflow-wrap:anywhere;
 }
 
 .producto-descripcion{
   color:var(--secundario);
-  font-size:14px;
-  line-height:1.6;
-  margin-bottom:15px;
-}
 
-.producto-stock{
-  color:#34d399;
-  font-size:12px;
+  font-size:13px;
+  line-height:1.7;
+
   margin-bottom:18px;
 }
 
-.producto-stock.agotado{
-  color:#ff5252;
+/* DISPONIBILIDAD */
+
+.producto-stock{
+  align-self:flex-start;
+
+  color:#34d399;
+  background:rgba(52,211,153,.07);
+
+  border:1px solid rgba(52,211,153,.15);
+  border-radius:50px;
+
+  padding:6px 10px;
+
+  font-size:11px;
+  margin-bottom:20px;
 }
 
+.producto-stock.agotado{
+  color:#f87171;
+  background:rgba(248,113,113,.07);
+  border-color:rgba(248,113,113,.15);
+}
+
+/* PRECIO */
+
 .producto-precio{
-  font-size:26px;
-  font-weight:700;
-  margin:10px 0 18px;
+  font-size:29px;
+  font-weight:750;
+  letter-spacing:-1px;
+
+  margin:5px 0 18px;
+
+  color:#ffffff;
+}
+
+/* INTERACCIONES PREMIUM */
+
+@media(hover:hover) and (pointer:fine){
+
+  .producto-card:hover{
+    transform:translateY(-8px);
+
+    border-color:var(--color-producto);
+
+    box-shadow:
+      0 20px 45px rgba(0,0,0,.45),
+      0 0 22px color-mix(
+        in srgb,
+        var(--color-producto) 18%,
+        transparent
+      );
+  }
+
+  .producto-card:hover .producto-imagen::before{
+    opacity:.32;
+    transform:scale(1.15);
+  }
+
+  .producto-card:hover .producto-imagen img{
+    transform:translateY(-9px) scale(1.06);
+  }
+
+}
+
+/* PRODUCTOS AGOTADOS */
+
+.producto-card:has(.producto-stock.agotado)
+.producto-etiqueta{
+  color:#fca5a5;
+  border-color:rgba(248,113,113,.25);
+}
+
+.producto-card:has(.producto-stock.agotado)
+.producto-imagen img{
+  opacity:.85;
 }
 
 /* =========================================
-   SELECTOR DE MILILITROS
+   SELECTOR PREMIUM DE MILILITROS
 ========================================= */
 
 .producto-medidas{
   display:flex;
   gap:10px;
+
   margin-top:auto;
   margin-bottom:15px;
 }
 
 .medida{
   flex:1;
-  padding:11px;
+  padding:12px;
 
-  color:white;
-  background:rgba(255,255,255,.04);
+  color:#a0a5b5;
+  background:rgba(255,255,255,.035);
 
-  border:1px solid var(--borde);
-  border-radius:10px;
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:12px;
 
-  transition:.3s;
+  font-weight:600;
+
+  transition:
+    background .3s,
+    border-color .3s,
+    color .3s,
+    box-shadow .3s;
 }
 
 .medida.activa{
-  border-color:var(--naranja);
-  color:var(--naranja);
-  background:rgba(255,145,0,.1);
+  border-color:var(--color-producto);
+  color:var(--color-producto);
+
+  background:color-mix(
+    in srgb,
+    var(--color-producto) 9%,
+    transparent
+  );
+
+  box-shadow:0 0 15px color-mix(
+    in srgb,
+    var(--color-producto) 10%,
+    transparent
+  );
+}
+
+@media(hover:hover){
+
+  .medida:hover{
+    border-color:var(--color-producto);
+    color:white;
+  }
+
 }
 
 /* =========================================
-   BOTÓN AGREGAR
+   BOTÓN DE COMPRA PREMIUM
 ========================================= */
 
 .agregar-carrito{
@@ -538,24 +716,43 @@ a{
   background:linear-gradient(
     135deg,
     #ff9100,
-    #ffb347
+    #ffc36b
   );
 
   color:#08090d;
-  border:none;
-  border-radius:12px;
 
-  font-weight:700;
-  transition:.3s;
+  border:none;
+  border-radius:13px;
+
+  font-weight:750;
+
+  box-shadow:0 5px 20px rgba(255,145,0,.12);
+
+  transition:
+    transform .25s,
+    filter .25s,
+    box-shadow .25s;
 }
 
-.agregar-carrito:hover{
-  filter:brightness(1.15);
+@media(hover:hover){
+
+  .agregar-carrito:not(:disabled):hover{
+    transform:translateY(-2px);
+    filter:brightness(1.12);
+
+    box-shadow:0 8px 25px rgba(255,145,0,.25);
+  }
+
 }
 
 .agregar-carrito:disabled{
-  background:#282b35;
-  color:#777;
+  background:rgba(255,255,255,.045);
+
+  color:#9296a1;
+
+  border:1px solid rgba(255,255,255,.08);
+
+  box-shadow:none;
   cursor:not-allowed;
 }
 
@@ -968,4 +1165,68 @@ a{
 #finalizarPedido:disabled{
   opacity:.4;
   cursor:not-allowed;
+}
+
+/* =========================================
+   PREMIUM RESPONSIVE V2.0.2
+========================================= */
+
+@media(max-width:600px){
+
+  .producto-card{
+    border-radius:19px;
+  }
+
+  .producto-imagen{
+    padding:7px;
+  }
+
+  .producto-imagen::before{
+    filter:blur(14px);
+    opacity:.20;
+  }
+
+  .producto-imagen::after{
+    filter:blur(15px);
+  }
+
+  .producto-etiqueta{
+    top:8px;
+    left:8px;
+
+    font-size:8px;
+    padding:6px 9px;
+
+    backdrop-filter:none;
+  }
+
+  .producto-info{
+    padding:12px;
+  }
+
+  .producto-marca{
+    font-size:9px;
+    letter-spacing:1px;
+  }
+
+  .producto-stock{
+    font-size:10px;
+    padding:5px 8px;
+  }
+
+  .producto-precio{
+    font-size:23px;
+  }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+  .producto-card:hover,
+  .producto-card:hover .producto-imagen img,
+  .producto-card:hover .producto-imagen::before,
+  .agregar-carrito:hover{
+    transform:none;
+  }
+
 }
