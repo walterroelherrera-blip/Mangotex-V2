@@ -319,6 +319,55 @@
 
           </div>
 
+          ${datos && Number.isFinite(datos.intensidad) ? `
+
+  <h4>Perfil sensorial</h4>
+
+  <div class="fragancia-rendimiento">
+
+    ${[
+      ["Intensidad", datos.intensidad],
+      ["Frescura", datos.frescura],
+      ["Dulzura", datos.dulzura]
+
+    ].map(([nombre, nivel]) => `
+
+      <div class="fragancia-indicador">
+
+        <div class="indicador-cabecera">
+
+          <span>${nombre}</span>
+
+          <strong>${nivel}/100</strong>
+
+        </div>
+
+        <div class="indicador-barra"
+             role="meter"
+             aria-label="${nombre}"
+             aria-valuemin="0"
+             aria-valuemax="100"
+             aria-valuenow="${nivel}">
+
+          <div class="indicador-relleno"
+               style="--nivel:${nivel}%">
+          </div>
+
+        </div>
+
+      </div>
+
+    `).join("")}
+
+    <p class="fragancia-aviso">
+      Valoraciones aromáticas orientativas de Mangotex.
+      La percepción puede variar según cada persona.
+    </p>
+
+  </div>
+
+` : ""}
+
           <h4>Selecciona tu presentación</h4>
 
           <div class="fragancia-medidas">
