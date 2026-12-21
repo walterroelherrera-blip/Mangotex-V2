@@ -801,3 +801,359 @@ input::placeholder {
   }
 
 }
+
+/* ========================================
+   MANGOTEX V2.1.1
+   PRODUCT MANAGEMENT DESIGN
+======================================== */
+
+/* TARJETA ADMINISTRATIVA */
+
+.producto-admin {
+  --color-producto: #ff9100;
+
+  position: relative;
+  overflow: hidden;
+
+  padding: 25px;
+
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--color-producto) 8%, #101219),
+    #101219 55%
+  );
+
+  border: 1px solid var(--borde);
+  border-radius: 22px;
+
+  transition:
+    border-color .3s,
+    box-shadow .3s;
+}
+
+.producto-admin:hover {
+  border-color: color-mix(
+    in srgb,
+    var(--color-producto) 35%,
+    transparent
+  );
+
+  box-shadow: 0 0 30px color-mix(
+    in srgb,
+    var(--color-producto) 8%,
+    transparent
+  );
+}
+
+/* IDENTIDAD DE LA FRAGANCIA */
+
+.producto-admin-identidad {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 25px;
+}
+
+.producto-admin-identidad > div {
+  min-width: 0;
+}
+
+.producto-admin-imagen {
+  width: 115px;
+  height: 115px;
+
+  flex-shrink: 0;
+  object-fit: contain;
+
+  border-radius: 16px;
+  background: rgba(255,255,255,.035);
+  border: 1px solid var(--borde);
+}
+
+.producto-admin-id {
+  display: block;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+
+  color: var(--color-producto);
+  margin-bottom: 8px;
+}
+
+.producto-admin-nombre {
+  font-size: 23px;
+  line-height: 1.3;
+  margin-bottom: 6px;
+  overflow-wrap: anywhere;
+}
+
+.producto-admin-marca {
+  font-size: 13px;
+  color: var(--secundario);
+  margin-bottom: 12px;
+}
+
+/* ESTADOS DE DISPONIBILIDAD */
+
+.estado-producto-admin {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 6px 12px;
+  border-radius: 20px;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.estado-producto-admin[data-estado="disponible"] {
+  color: #34d399;
+  background: rgba(52,211,153,.09);
+  border: 1px solid rgba(52,211,153,.2);
+}
+
+.estado-producto-admin[data-estado="agotado"] {
+  color: #ef4444;
+  background: rgba(239,68,68,.09);
+  border: 1px solid rgba(239,68,68,.2);
+}
+
+.estado-producto-admin[data-estado="proximamente"] {
+  color: #a78bfa;
+  background: rgba(167,139,250,.09);
+  border: 1px solid rgba(167,139,250,.2);
+}
+
+/* CONTROLES DE EDICIÓN */
+
+.producto-admin-controles {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 18px;
+
+  padding: 22px 0;
+  border-top: 1px solid var(--borde);
+}
+
+.campo-admin {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.campo-admin label {
+  color: var(--secundario);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.campo-admin input,
+.campo-admin select {
+  min-height: 46px;
+  background: rgba(0,0,0,.2);
+}
+
+.campo-admin select {
+  cursor: pointer;
+}
+
+.campo-admin select option {
+  background: #151720;
+  color: white;
+}
+
+/* INTERRUPTORES */
+
+.producto-admin-opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+
+  padding-bottom: 22px;
+}
+
+.opcion-admin {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 12px 16px;
+
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+
+  background: rgba(255,255,255,.025);
+
+  cursor: pointer;
+  transition: .25s;
+}
+
+.opcion-admin:hover {
+  background: rgba(255,255,255,.05);
+}
+
+.opcion-admin input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+
+  position: relative;
+
+  width: 40px;
+  height: 23px;
+  padding: 0;
+
+  flex-shrink: 0;
+
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 20px;
+
+  background: #30323c;
+
+  cursor: pointer;
+  transition: .25s;
+}
+
+.opcion-admin input[type="checkbox"]::before {
+  content: "";
+
+  position: absolute;
+  top: 3px;
+  left: 3px;
+
+  width: 15px;
+  height: 15px;
+
+  border-radius: 50%;
+  background: white;
+
+  transition: transform .25s;
+}
+
+.opcion-admin input[type="checkbox"]:checked {
+  background: var(--naranja);
+  border-color: var(--naranja);
+}
+
+.opcion-admin input[type="checkbox"]:checked::before {
+  transform: translateX(17px);
+}
+
+.opcion-admin input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--naranja);
+  outline-offset: 4px;
+}
+
+/* GUARDAR MODIFICACIONES */
+
+.producto-admin-acciones {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+
+  padding-top: 20px;
+  border-top: 1px solid var(--borde);
+}
+
+.guardar-producto {
+  min-width: 165px;
+  margin-left: auto;
+}
+
+.mensaje-producto {
+  color: var(--secundario);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.mensaje-producto.exito {
+  color: var(--verde);
+}
+
+.mensaje-producto.error {
+  color: var(--rojo);
+}
+
+/* TABLETAS */
+
+@media (max-width: 1050px) {
+
+  .producto-admin-controles {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .campo-admin:first-child {
+    grid-column: 1 / -1;
+  }
+
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+
+  .producto-admin {
+    padding: 18px;
+    border-radius: 18px;
+  }
+
+  .producto-admin-identidad {
+    gap: 15px;
+  }
+
+  .producto-admin-imagen {
+    width: 85px;
+    height: 85px;
+  }
+
+  .producto-admin-nombre {
+    font-size: 18px;
+  }
+
+  .producto-admin-controles {
+    gap: 12px;
+  }
+
+  .producto-admin-opciones {
+    flex-direction: column;
+  }
+
+  .opcion-admin {
+    width: 100%;
+  }
+
+  .producto-admin-acciones {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .guardar-producto {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .mensaje-producto:empty {
+    display: none;
+  }
+
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .producto-admin,
+  .opcion-admin,
+  .opcion-admin input,
+  .opcion-admin input::before {
+    transition: none !important;
+  }
+
+}
