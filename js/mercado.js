@@ -10,7 +10,7 @@
 ========================================= */
 
 const CONFIG = {
-  version: "2.0.2",
+  version: "2.0.4",
   moneda: "MXN",
   almacenamiento: "mangotex_v2_carrito"
 };
