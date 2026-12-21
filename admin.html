@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08090d">
+  <meta name="robots" content="noindex, nofollow">
+
+  <title>Mangotex | Admin Center</title>
+
+  <link rel="icon" href="./assets/imagenes/marca/Logo.png">
+
+  <link rel="stylesheet" href="./css/admin.css?v=2.1.0">
+
+  <script type="module" src="./js/admin.js?v=2.1.0"></script>
+
+</head>
+
+<body>
+
+  <div class="fondo-ambiental"></div>
+
+  <!-- VERIFICACIÓN DE SESIÓN -->
+
+  <div id="verificandoSesion" class="verificando-sesion">
+
+    <div class="spinner"></div>
+
+    <h2>MANGOTEX</h2>
+
+    <p>Verificando sesión...</p>
+
+  </div>
+
+  <!-- INICIO DE SESIÓN -->
+
+  <main id="loginPanel" class="login-panel" hidden>
+
+    <section class="login-card">
+
+      <img
+        class="login-logo"
+        src="./assets/imagenes/marca/Logo.png?v=2"
+        alt="Mangotex"
+      >
+
+      <span class="etiqueta">RESTRICTED ACCESS</span>
+
+      <h1>Admin Center</h1>
+
+      <p>Centro de administración Mangotex.</p>
+
+      <form id="loginForm">
+
+        <label for="correo">Correo electrónico</label>
+
+        <input
+          type="email"
+          id="correo"
+          autocomplete="username"
+          placeholder="Correo administrativo"
+          required
+        >
+
+        <label for="contrasena">Contraseña</label>
+
+        <input
+          type="password"
+          id="contrasena"
+          autocomplete="current-password"
+          placeholder="Tu contraseña"
+          required
+        >
+
+        <button type="submit" class="btn-primary" id="iniciarSesion">
+          Iniciar sesión
+        </button>
+
+      </form>
+
+      <div class="separador">
+        <span>O continúa con</span>
+      </div>
+
+      <button type="button" id="loginGoogle" class="btn-google">
+
+        <span class="google-icon">G</span>
+
+        Continuar con Google
+
+      </button>
+
+      <p id="mensajeLogin" role="status" aria-live="polite"></p>
+
+      <a href="./index.html" class="volver">
+        ← Regresar a Mangotex
+      </a>
+
+    </section>
+
+  </main>
+
+  <!-- PANEL ADMINISTRATIVO -->
+
+  <div id="adminPanel" class="admin-layout" hidden>
+
+    <aside class="sidebar">
+
+      <div class="sidebar-marca">
+
+        <img
+          src="./assets/imagenes/marca/Logo.png?v=2"
+          alt="Mangotex"
+        >
+
+        <div>
+          <strong>MANGOTEX</strong>
+          <small>ADMIN CENTER</small>
+        </div>
+
+      </div>
+
+      <span class="sidebar-etiqueta">ADMINISTRACIÓN</span>
+
+      <nav class="sidebar-menu">
+
+        <button class="menu-item activo" data-seccion="dashboard">
+          ◈ Dashboard
+        </button>
+
+        <button class="menu-item" data-seccion="productos">
+          ◇ Productos
+        </button>
+
+        <button class="menu-item" data-seccion="inventario">
+          ▤ Inventario
+        </button>
+
+        <button class="menu-item" data-seccion="historial">
+          ◷ Historial
+        </button>
+
+        <button class="menu-item" data-seccion="configuracion">
+          ⚙ Configuración
+        </button>
+
+      </nav>
+
+      <div class="sidebar-inferior">
+
+        <a href="./mercado.html" target="_blank" rel="noopener">
+          Ver mercado ↗
+        </a>
+
+        <button id="cerrarSesion">
+          Cerrar sesión
+        </button>
+
+        <small>Mangotex V2.1.0</small>
+
+      </div>
+
+    </aside>
+
+    <main class="admin-contenido">
+
+      <header class="admin-header">
+
+        <div>
+
+          <span class="etiqueta">MANGOTEX MANAGEMENT SYSTEM</span>
+
+          <h1 id="tituloSeccion">Dashboard</h1>
+
+        </div>
+
+        <div class="admin-usuario">
+
+          <span class="estado-conexion"></span>
+
+          <div>
+
+            <strong id="nombreAdmin">Administrador</strong>
+
+            <small id="correoAdmin"></small>
+
+          </div>
+
+        </div>
+
+      </header>
+
+      <!-- DASHBOARD -->
+
+      <section id="dashboard" class="admin-seccion">
+
+        <div class="bienvenida">
+
+          <span class="etiqueta">CONTROL CENTER</span>
+
+          <h2>Bienvenido a Mangotex.</h2>
+
+          <p>
+            Administra tus productos, inventario y operaciones
+            desde un solo lugar.
+          </p>
+
+        </div>
+
+        <div class="estadisticas-grid">
+
+          <article class="estadistica-card">
+
+            <span>Total de productos</span>
+
+            <strong id="totalProductos">—</strong>
+
+          </article>
+
+          <article class="estadistica-card disponible">
+
+            <span>Disponibles</span>
+
+            <strong id="totalDisponibles">—</strong>
+
+          </article>
+
+          <article class="estadistica-card agotado">
+
+            <span>Agotados</span>
+
+            <strong id="totalAgotados">—</strong>
+
+          </article>
+
+          <article class="estadistica-card proximamente">
+
+            <span>Próximamente</span>
+
+            <strong id="totalProximamente">—</strong>
+
+          </article>
+
+        </div>
+
+      </section>
+
+      <!-- PRODUCTOS -->
+
+      <section id="productos" class="admin-seccion" hidden>
+
+        <h2>Administración de productos</h2>
+
+        <p>Gestiona precios, disponibilidad y promociones.</p>
+
+        <input
+          type="search"
+          id="buscarProductoAdmin"
+          placeholder="Buscar fragancia..."
+        >
+
+        <div id="listaProductosAdmin"></div>
+
+      </section>
+
+      <!-- INVENTARIO -->
+
+      <section id="inventario" class="admin-seccion" hidden>
+
+        <h2>Control de inventario</h2>
+
+        <p>Gestiona las existencias de tus fragancias.</p>
+
+        <div id="listaInventario"></div>
+
+      </section>
+
+      <!-- HISTORIAL -->
+
+      <section id="historial" class="admin-seccion" hidden>
+
+        <h2>Historial de modificaciones</h2>
+
+        <div id="listaHistorial"></div>
+
+      </section>
+
+      <!-- CONFIGURACIÓN -->
+
+      <section id="configuracion" class="admin-seccion" hidden>
+
+        <h2>Configuración del sistema</h2>
+
+        <div class="configuracion-card">
+
+          <p>Versión: Mangotex V2.1.0</p>
+
+          <p>Base de datos: Cloud Firestore</p>
+
+          <p>Región: Las Vegas — us-west4</p>
+
+          <p id="estadoFirebase">Conexión pendiente</p>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+</body>
+
+</html>
