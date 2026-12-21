@@ -56,14 +56,28 @@ body{
   background:
     radial-gradient(
       ellipse at 10% 10%,
-      rgba(255,145,0,.13),
-      transparent 45%
+      rgba(255,145,0,.20),
+      transparent 50%
     ),
     radial-gradient(
       ellipse at 90% 80%,
-      rgba(57,124,255,.15),
-      transparent 45%
+      rgba(57,124,255,.22),
+      transparent 50%
     );
+
+  animation:ambienteMangotex 12s ease-in-out infinite;
+}
+
+@keyframes ambienteMangotex{
+  0%,100%{
+    transform:scale(1);
+    opacity:.8;
+  }
+
+  50%{
+    transform:scale(1.15);
+    opacity:1;
+  }
 }
 
 /* ========================================
@@ -272,8 +286,19 @@ nav{
 }
 
 .btn-primary{
-  background:white;
-  color:black;
+  background:linear-gradient(135deg,#ffb347,#ff8500);
+  color:#08090c;
+  border:1px solid rgba(255,180,70,.4);
+
+  box-shadow:
+    0 0 20px rgba(255,145,0,.20);
+}
+
+.btn-primary:hover{
+  transform:translateY(-4px);
+
+  box-shadow:
+    0 0 35px rgba(255,145,0,.45);
 }
 
 .btn-secondary{
