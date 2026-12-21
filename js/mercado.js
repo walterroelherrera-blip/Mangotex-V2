@@ -465,7 +465,12 @@ function renderizarProductos(){
 
     tarjeta.innerHTML = `
 
-      <div class="producto-imagen">
+      <div class="producto-imagen"
+     data-accion="detalles"
+     data-id="${producto.id}"
+     role="button"
+     tabindex="0"
+     aria-label="Ver detalles de ${producto.nombre}">
 
         ${etiqueta ? `
           <span class="producto-etiqueta">
@@ -488,6 +493,15 @@ function renderizarProductos(){
         </span>
 
         <h3>${producto.nombre}</h3>
+
+        <button
+  class="ver-fragancia"
+  data-accion="detalles"
+  data-id="${producto.id}">
+
+  Explorar fragancia ↗
+
+</button>
 
         <p class="producto-descripcion">
           ${producto.descripcion}
