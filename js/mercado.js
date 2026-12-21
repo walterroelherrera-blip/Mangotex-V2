@@ -203,10 +203,10 @@ const productos = [
   {
     id: "MT-017",
     nombre: "Jordan Power",
-    marca: "Jordan",
+    marca: "Michael Jordan",
     categoria: "disenador",
     genero: "masculino",
-    descripcion: "Aromático, especiado y versátil.",
+    descripcion: "Ambarado, especiado y amaderado.",
     imagen: RUTA_PRODUCTOS + "Jordan Power_ botella y caja roja-2.png",
     color: "#ef4444",
     precios: {5: 40, 10: 70}
