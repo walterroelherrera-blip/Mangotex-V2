@@ -94,9 +94,11 @@
     },
 
     "MT-017": {
-      aromas: ["Aromático", "Especiado", "Fresco"],
-      ocasion: "Uso diario",
-      temporada: "Todo el año"
+     aromas: ["Ámbar", "Especiado", "Amaderado", "Lavanda"],
+     ocasion: "Uso diario y reuniones",
+     temporada: "Todo el año"
+    },
+
     },
 
     "MT-018": {
