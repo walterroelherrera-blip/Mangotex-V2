@@ -1,12 +1,20 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Mangotex | Una nueva experiencia</title>
 
+<link rel="icon" type="image/png" href="logo.png">
+
 <style>
+
+/* ========================================
+   CONFIGURACIÓN GENERAL
+======================================== */
 
 *{
   margin:0;
@@ -21,15 +29,23 @@
   --texto:#ffffff;
 }
 
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:150px;
+}
+
 body{
   font-family:"Segoe UI",Arial,sans-serif;
   background:var(--fondo);
   color:var(--texto);
   min-height:100vh;
   overflow-x:hidden;
+  isolation:isolate;
 }
 
-/* FONDO AMBIENTAL */
+/* ========================================
+   FONDO AMBIENTAL
+======================================== */
 
 .ambient{
   position:fixed;
@@ -50,13 +66,16 @@ body{
     );
 }
 
-/* NAVEGACIÓN */
+/* ========================================
+   BARRA DE NAVEGACIÓN
+======================================== */
 
 nav{
   position:fixed;
   top:20px;
   left:50%;
   transform:translateX(-50%);
+
   width:92%;
   max-width:1250px;
 
@@ -64,33 +83,47 @@ nav{
   justify-content:space-between;
   align-items:center;
 
-  padding:16px 25px;
+  padding:12px 25px;
   border-radius:20px;
 
   background:rgba(15,16,20,.75);
   backdrop-filter:blur(25px);
+  -webkit-backdrop-filter:blur(25px);
+
   border:1px solid rgba(255,255,255,.1);
 
   z-index:100;
 }
 
+/* LOGO PRINCIPAL */
+
 .logo{
   display:flex;
   align-items:center;
-  gap:12px;
+  gap:15px;
+
+  text-decoration:none;
+  color:white;
 }
 
 .logo img{
-  width:48px;
-  height:48px;
+  width:55px;
+  height:55px;
   object-fit:contain;
-  filter:drop-shadow(0 0 10px rgba(255,145,0,.3));
-  transition:.4s;
+
+  filter:drop-shadow(
+    0 0 8px rgba(255,145,0,.4)
+  );
+
+  transition:.3s;
 }
 
-.logo img:hover{
-  transform:scale(1.1);
-  filter:drop-shadow(0 0 18px rgba(255,145,0,.6));
+.logo:hover img{
+  transform:scale(1.08);
+
+  filter:drop-shadow(
+    0 0 18px rgba(255,145,0,.6)
+  );
 }
 
 .logo-texto{
@@ -100,9 +133,11 @@ nav{
   color:white;
 }
 
-.logo span{
+.logo-texto span{
   color:var(--naranja);
 }
+
+/* ENLACES */
 
 .nav-links{
   display:flex;
@@ -112,8 +147,10 @@ nav{
 .nav-links a{
   color:#aaa;
   text-decoration:none;
+
   padding:10px 18px;
   border-radius:10px;
+
   font-size:14px;
   transition:.3s;
 }
@@ -124,39 +161,52 @@ nav{
   background:rgba(255,255,255,.08);
 }
 
-/* PORTADA */
+/* ========================================
+   PORTADA PRINCIPAL
+======================================== */
 
 .hero{
   min-height:85vh;
+
   display:flex;
   justify-content:center;
   align-items:center;
+
   text-align:center;
   padding:150px 25px 70px;
 }
 
 .hero-content{
+  width:100%;
   max-width:1000px;
   animation:entrada 1s ease;
 }
 
 .badge{
   display:inline-block;
+
   padding:8px 18px;
+
   border:1px solid rgba(255,145,0,.3);
   border-radius:50px;
+
   background:rgba(255,145,0,.06);
   color:#ffae42;
+
   font-size:11px;
   letter-spacing:3px;
+
   margin-bottom:25px;
 }
+
+/* TÍTULO MANGOTEX */
 
 .hero h1{
   font-size:clamp(55px,11vw,135px);
   font-weight:800;
   letter-spacing:-5px;
   line-height:1.1;
+
   color:#ffffff;
 
   text-shadow:
@@ -167,55 +217,57 @@ nav{
   animation:brilloMangotex 4s ease-in-out infinite;
 }
 
-@keyframes brilloMangotex{
-  0%,100%{
-    text-shadow:
-      0 0 10px rgba(255,255,255,.8),
-      0 0 30px rgba(255,255,255,.4),
-      0 0 60px rgba(255,145,0,.25);
-  }
-
-  50%{
-    text-shadow:
-      0 0 20px rgba(255,255,255,.9),
-      0 0 45px rgba(255,255,255,.5),
-      0 0 80px rgba(255,145,0,.4);
-  }
-}
+/* LEMA */
 
 .lema{
   font-size:clamp(16px,3vw,25px);
+
   color:#ffffff;
   letter-spacing:4px;
   margin-top:20px;
+
   font-weight:500;
 
   text-shadow:
     0 0 8px rgba(255,255,255,.8),
     0 0 20px rgba(255,255,255,.4);
 }
+
+/* DESCRIPCIÓN */
+
 .descripcion{
   max-width:580px;
+
   margin:25px auto;
-  color:#92959f;
+
+  color:#b5b8c2;
+
   line-height:1.8;
   font-size:16px;
 }
+
+/* ========================================
+   BOTONES PRINCIPALES
+======================================== */
 
 .acciones{
   display:flex;
   justify-content:center;
   gap:15px;
   flex-wrap:wrap;
+
   margin-top:35px;
 }
 
 .btn{
   display:inline-block;
+
   padding:15px 28px;
   border-radius:12px;
+
   text-decoration:none;
   font-weight:600;
+
   transition:.3s;
 }
 
@@ -226,40 +278,53 @@ nav{
 
 .btn-secondary{
   color:white;
+
   border:1px solid #34363d;
   background:rgba(255,255,255,.03);
 }
 
 .btn:hover{
   transform:translateY(-4px);
-  box-shadow:0 8px 35px rgba(255,255,255,.12);
+
+  box-shadow:
+    0 8px 35px rgba(255,255,255,.12);
 }
 
-/* APARTADOS */
+/* ========================================
+   APARTADOS PRINCIPALES
+======================================== */
 
 .secciones{
   max-width:1250px;
   margin:auto;
+
   padding:30px 25px 100px;
 }
 
 .section-label{
-  color:#777c88;
+  color:#92959f;
+
   font-size:12px;
   letter-spacing:4px;
+
   margin-bottom:25px;
 }
 
 .grid{
   display:grid;
   grid-template-columns:repeat(3,1fr);
+
   gap:20px;
 }
 
+/* TARJETAS */
+
 .card{
   position:relative;
+
   min-height:280px;
   padding:30px;
+
   border-radius:24px;
   overflow:hidden;
 
@@ -270,24 +335,31 @@ nav{
   );
 
   border:1px solid rgba(255,255,255,.09);
+
   transition:.4s;
 }
 
 .card:hover{
   transform:translateY(-8px);
+
   border-color:rgba(255,145,0,.4);
-  box-shadow:0 15px 50px rgba(0,0,0,.4);
+
+  box-shadow:
+    0 15px 50px rgba(0,0,0,.4);
 }
 
 .numero{
   font-size:12px;
   letter-spacing:3px;
-  color:#737680;
+
+  color:#92959f;
 }
 
 .icono{
   font-size:36px;
+
   margin:25px 0;
+
   color:var(--naranja);
 }
 
@@ -301,41 +373,83 @@ nav{
 }
 
 .card p{
-  color:#92959f;
+  color:#a5a8b2;
+
   line-height:1.7;
   font-size:14px;
 }
 
 .card a{
   display:inline-block;
+
   margin-top:25px;
+
   color:white;
   text-decoration:none;
+
   font-size:14px;
+  transition:.3s;
 }
 
 .card a:hover{
   color:var(--naranja);
 }
 
-/* PIE DE PÁGINA */
+/* ========================================
+   PIE DE PÁGINA
+======================================== */
 
 footer{
   border-top:1px solid rgba(255,255,255,.08);
+
   padding:35px 25px;
+
   text-align:center;
-  color:#777;
+
+  color:#92959f;
+
   font-size:12px;
   letter-spacing:1px;
 }
 
 footer strong{
-  color:#ddd;
+  color:#ffffff;
+  letter-spacing:3px;
 }
 
-/* ANIMACIONES */
+/* ========================================
+   LOGO INFERIOR DERECHO
+======================================== */
+
+.logo-esquina{
+  position:fixed;
+
+  bottom:25px;
+  right:25px;
+
+  width:100px;
+  height:auto;
+
+  opacity:.85;
+
+  z-index:90;
+
+  pointer-events:none;
+  user-select:none;
+
+  filter:drop-shadow(
+    0 0 12px rgba(255,145,0,.3)
+  );
+
+  animation:entrada 1.5s ease;
+}
+
+/* ========================================
+   ANIMACIONES
+======================================== */
 
 @keyframes entrada{
+
   from{
     opacity:0;
     transform:translateY(30px);
@@ -347,13 +461,34 @@ footer strong{
     transform:translateY(0);
     filter:blur(0);
   }
+
 }
 
-html{
-  scroll-behavior:smooth;
+@keyframes brilloMangotex{
+
+  0%,100%{
+
+    text-shadow:
+      0 0 10px rgba(255,255,255,.8),
+      0 0 30px rgba(255,255,255,.4),
+      0 0 60px rgba(255,145,0,.25);
+
+  }
+
+  50%{
+
+    text-shadow:
+      0 0 20px rgba(255,255,255,.9),
+      0 0 45px rgba(255,255,255,.5),
+      0 0 80px rgba(255,145,0,.4);
+
+  }
+
 }
 
-/* CELULARES */
+/* ========================================
+   ADAPTACIÓN A CELULARES
+======================================== */
 
 @media(max-width:768px){
 
@@ -363,6 +498,26 @@ html{
     padding:15px;
   }
 
+  .logo{
+    gap:10px;
+  }
+
+  .logo img{
+    width:40px;
+    height:40px;
+  }
+
+  .logo-texto{
+    font-size:19px;
+    letter-spacing:2px;
+  }
+
+  .nav-links{
+    gap:4px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
   .nav-links a{
     padding:8px 12px;
     font-size:12px;
@@ -370,10 +525,11 @@ html{
 
   .hero{
     min-height:90vh;
-    padding-top:190px;
+    padding:190px 15px 70px;
   }
 
   .hero h1{
+    font-size:clamp(32px,11vw,80px);
     letter-spacing:-2px;
   }
 
@@ -385,7 +541,24 @@ html{
     letter-spacing:2px;
   }
 
+  .descripcion{
+    font-size:14px;
+  }
+
+  .logo-esquina{
+    width:60px;
+    bottom:15px;
+    right:15px;
+    opacity:.55;
+  }
+
+  footer{
+    padding-bottom:90px;
+  }
+
 }
+
+/* ACCESIBILIDAD */
 
 @media(prefers-reduced-motion:reduce){
 
@@ -397,55 +570,53 @@ html{
 
 }
 
-  .logo-esquina{
-  position:fixed;
-  bottom:25px;
-  right:25px;
-
-  width:85px;
-  height:auto;
-
-  opacity:.65;
-  z-index:90;
-
-  filter:drop-shadow(0 0 12px rgba(255,145,0,.3));
-
-  transition:.4s;
-  pointer-events:none;
-}
-
-@media(max-width:768px){
-  .logo-esquina{
-    width:50px;
-    bottom:15px;
-    right:15px;
-    opacity:.4;
-  }
-}
-
 </style>
+
 </head>
 
 <body>
 
+<!-- FONDO AMBIENTAL -->
+
 <div class="ambient"></div>
+
+<!-- ======================================
+     BARRA DE NAVEGACIÓN
+======================================= -->
 
 <nav>
 
-<div class="logo">
-  <img src="logo.png" alt="Logo Mangotex">
-  <span class="logo-texto">MANGOTEX</span>
-</div>
+  <a href="#inicio" class="logo">
+
+    <img src="logo.png" alt="Logo original de Mangotex">
+
+    <div class="logo-texto">
+      MANGO<span>TEX</span>
+    </div>
+
+  </a>
 
   <div class="nav-links">
-    <a href="#inicio" class="active">Inicio</a>
-    <a href="#mercado">Mercado</a>
-    <a href="#panel">Panel Personal</a>
+
+    <a href="#inicio" class="active">
+      Inicio
+    </a>
+
+    <a href="#mercado">
+      Mercado
+    </a>
+
+    <a href="#panel">
+      Panel Personal
+    </a>
+
   </div>
 
 </nav>
 
-<!-- PORTADA -->
+<!-- ======================================
+     PORTADA PRINCIPAL
+======================================= -->
 
 <section class="hero" id="inicio">
 
@@ -462,9 +633,11 @@ html{
     </p>
 
     <p class="descripcion">
+
       Más que una fragancia. Una identidad.
       Descubre una nueva forma de experimentar
       la calidad, la exclusividad y la innovación.
+
     </p>
 
     <div class="acciones">
@@ -483,7 +656,9 @@ html{
 
 </section>
 
-<!-- TRES APARTADOS -->
+<!-- ======================================
+     TRES APARTADOS PRINCIPALES
+======================================= -->
 
 <section class="secciones">
 
@@ -493,54 +668,78 @@ html{
 
   <div class="grid">
 
+    <!-- INICIO -->
+
     <article class="card">
 
-      <span class="numero">01 / IDENTIDAD</span>
+      <span class="numero">
+        01 / IDENTIDAD
+      </span>
 
       <div class="icono">◈</div>
 
       <h2>Inicio</h2>
 
       <p>
+
         Conoce nuestra identidad, nuestra visión
         y lo que representa Mangotex.
+
       </p>
 
-      <a href="#inicio">Descubrir →</a>
+      <a href="#inicio">
+        Descubrir →
+      </a>
 
     </article>
 
+    <!-- MERCADO -->
+
     <article class="card" id="mercado">
 
-      <span class="numero">02 / COLECCIÓN</span>
+      <span class="numero">
+        02 / COLECCIÓN
+      </span>
 
       <div class="icono">◇</div>
 
       <h2>Mercado</h2>
 
       <p>
+
         Explora nuestra selección de fragancias
         y descubre tu próxima esencia.
+
       </p>
 
-      <a href="#mercado">Ver colección →</a>
+      <a href="#mercado">
+        Ver colección →
+      </a>
 
     </article>
 
+    <!-- PANEL PERSONAL -->
+
     <article class="card" id="panel">
 
-      <span class="numero">03 / ACCESO</span>
+      <span class="numero">
+        03 / ACCESO
+      </span>
 
       <div class="icono">▣</div>
 
       <h2>Panel Personal</h2>
 
       <p>
+
         Un espacio exclusivo para gestionar
         tu información dentro de Mangotex.
+
       </p>
 
-      <a href="#panel">Acceder al panel →</a>
+      <a href="#panel">
+        Acceder al panel →
+      </a>
 
     </article>
 
@@ -548,23 +747,33 @@ html{
 
 </section>
 
+<!-- ======================================
+     PIE DE PÁGINA
+======================================= -->
+
 <footer>
 
   <strong>MANGOTEX</strong>
+
   <br><br>
 
   Innovación. Calidad. Futuro.
+
   <br><br>
 
   © 2026 Mangotex. Todos los derechos reservados.
 
 </footer>
 
-  <img
+<!-- LOGO FLOTANTE INFERIOR -->
+
+<img
   src="logo.png"
   class="logo-esquina"
-  alt="Mangotex"
+  alt=""
+  aria-hidden="true"
 >
 
 </body>
+
 </html>
