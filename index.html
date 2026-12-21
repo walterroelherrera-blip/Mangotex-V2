@@ -1544,9 +1544,89 @@ body::before{
 
 </style>
 
+<!-- MANGOTEX SMART LOADING -->
+
+<link rel="stylesheet" href="./css/loading.css?v=2.0.7">
+
+<link rel="stylesheet" href="./css/imagenes.css?v=2.0.8">
+
+<script src="./js/loading.js?v=2.0.8" defer></script>
+
+<script src="./js/imagenes.js?v=2.0.8" defer></script>   
+
 </head>
 
 <body>
+
+ <!-- MANGOTEX LOADING EXPERIENCE -->
+
+<div id="marketLoading"
+     class="market-loading"
+     role="status"
+     aria-live="polite">
+
+  <div class="loading-contenido">
+
+    <div class="loading-logo">
+
+      <div class="loading-anillo"></div>
+
+      <img
+        src="./assets/imagenes/marca/Logo.png?v=2"
+        alt="Mangotex">
+
+    </div>
+
+    <h2>MANGOTEX</h2>
+
+    <span class="loading-subtitulo">
+      WELCOME EXPERIENCE
+    </span>
+
+    <div class="loading-barra">
+      <div id="loadingProgreso"></div>
+    </div>
+
+    <strong id="loadingPorcentaje">0%</strong>
+
+    <p id="loadingMensaje">
+      Preparando tu experiencia...
+    </p>
+
+    <small>
+      Innovación. Calidad. Futuro.
+    </small>
+
+  </div>
+
+</div>
+
+<script>
+  setTimeout(() => {
+
+    const cargador =
+      document.getElementById("marketLoading");
+
+    if (cargador) {
+
+      cargador.classList.add("finalizado");
+
+      setTimeout(() => {
+        cargador.remove();
+      }, 750);
+
+    }
+
+  }, 10000);
+</script>
+
+<noscript>
+  <style>
+    #marketLoading {
+      display: none !important;
+    }
+  </style>
+</noscript>  
 
 <!-- FONDO AMBIENTAL -->
 
@@ -2106,25 +2186,29 @@ proyectosMangotex.forEach(proyecto => {
       ${proyecto.mensaje}
     </div>
 
-    <img
-      src="assets/imagenes/mascotas/MascotaProyecto.png"
-      alt="Mascota de Mangotex"
-      loading="lazy"
-    >
+<img
+  src="assets/imagenes/mascotas/MascotaProyecto.png"
+  alt="Mascota de Mangotex"
+  loading="eager"
+  decoding="async"
+  fetchpriority="low"
+>
 
   </div>
 
 ` : ""}
 
-      <div class="proyecto-imagen">
+<div class="proyecto-imagen">
 
-        <img
-          src="${proyecto.imagen}"
-          alt="${proyecto.nombre}"
-          loading="lazy"
-        >
+  <img
+    src="${proyecto.imagen}"
+    alt="${proyecto.nombre}"
+    loading="eager"
+    decoding="async"
+    fetchpriority="low"
+  >
 
-      </div>
+</div>
 
       <div class="proyecto-info">
 
