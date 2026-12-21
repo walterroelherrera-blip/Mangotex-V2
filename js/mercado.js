@@ -10,7 +10,7 @@
 ========================================= */
 
 const CONFIG = {
-  version: "2.1.1",
+version: "2.1.3",
   moneda: "MXN",
   almacenamiento: "mangotex_v2_carrito"
 };
@@ -220,21 +220,25 @@ function renderizarProductos(){
 
     const ml = medidasSeleccionadas[producto.id] || 5;
 
-    let etiqueta = "";
+let etiqueta = "";
 
-    if(!producto.disponible){
+if(producto.estado === "proximamente"){
 
-      etiqueta = "AGOTADO";
+  etiqueta = "PRÓXIMAMENTE";
 
-    }else if(producto.nuevo){
+}else if(!producto.disponible){
 
-      etiqueta = "NUEVO";
+  etiqueta = "AGOTADO";
 
-    }else if(producto.oferta){
+}else if(producto.nuevo){
 
-      etiqueta = "OFERTA";
+  etiqueta = "NUEVO";
 
-    }
+}else if(producto.oferta){
+
+  etiqueta = "OFERTA";
+
+}
 
     const tarjeta = document.createElement("article");
 
@@ -289,14 +293,20 @@ function renderizarProductos(){
           ${producto.descripcion}
         </p>
 
-        <span class="producto-stock
-          ${producto.disponible ? "" : "agotado"}">
+<span class="producto-stock
+  ${producto.estado === "proximamente"
+    ? "proximamente"
+    : producto.disponible
+      ? ""
+      : "agotado"}">
 
-          ${producto.disponible
-            ? "● Disponible"
-            : "● Agotado"}
+  ${producto.estado === "proximamente"
+    ? "● Próximamente"
+    : producto.disponible
+      ? "● Disponible"
+      : "● Agotado"}
 
-        </span>
+</span>
 
         <div class="producto-medidas">
 
@@ -330,17 +340,19 @@ function renderizarProductos(){
 
         </div>
 
-        <button
-          class="agregar-carrito"
-          data-accion="agregar"
-          data-id="${producto.id}"
-          ${producto.disponible ? "" : "disabled"}>
+<button
+  class="agregar-carrito"
+  data-accion="agregar"
+  data-id="${producto.id}"
+  ${producto.disponible ? "" : "disabled"}>
 
-          ${producto.disponible
-            ? "Agregar al carrito"
-            : "Agotado"}
+  ${producto.estado === "proximamente"
+    ? "Próximamente"
+    : producto.disponible
+      ? "Agregar al carrito"
+      : "Agotado"}
 
-        </button>
+</button>
 
       </div>
 
