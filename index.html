@@ -627,7 +627,7 @@ nav{
 .apartado{
   max-width:1250px;
   margin:auto;
-  padding:45px 25px;
+  padding:100px 25px;
 }
 
 .apartado-etiqueta{
@@ -772,6 +772,28 @@ nav{
 
 .apartado-etiqueta{
   display:none;
+}
+
+.apartado + .apartado{
+  border-top:1px solid rgba(255,255,255,.07);
+}
+
+.apartado h2{
+  margin-bottom:35px;
+}
+
+.caja-empresa{
+  padding:45px;
+}
+
+@media(max-width:768px){
+  .apartado{
+    padding:60px 20px;
+  }
+
+  .caja-empresa{
+    padding:25px;
+  }
 }
 
 </style>
