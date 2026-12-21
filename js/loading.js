@@ -1,6 +1,6 @@
 /* =========================================
-   MANGOTEX LOADING ENGINE
-   V2.0.7
+   MANGOTEX SMART LOADING ENGINE
+   V2.0.8
 ========================================= */
 
 "use strict";
@@ -11,32 +11,51 @@
   const barra = document.getElementById("loadingProgreso");
   const porcentaje = document.getElementById("loadingPorcentaje");
   const mensaje = document.getElementById("loadingMensaje");
-  const catalogo = document.getElementById("listaProductos");
 
-  if (!pantalla || !barra || !porcentaje ||
-      !mensaje || !catalogo) return;
-
-  const TIEMPO_MAXIMO = 5000;
+  const TIEMPO_MAXIMO = 8000;
 
   let finalizado = false;
-  let imagenesProcesadas = 0;
+  let temporizador;
 
-  const overflowAnterior = document.body.style.overflow;
+  /* DETECTOR UNIVERSAL DE IMÁGENES */
 
-  document.body.style.overflow = "hidden";
+  function esperarImagen(imagen) {
 
-  const elementosBloqueados = Array.from(
-    document.body.children
-  ).filter(elemento =>
-    elemento !== pantalla &&
-    elemento.tagName !== "SCRIPT" &&
-    elemento.tagName !== "NOSCRIPT" &&
-    !elemento.inert
-  );
+    return new Promise(resolve => {
 
-  elementosBloqueados.forEach(elemento => {
-    elemento.inert = true;
-  });
+      let procesada = false;
+
+      async function terminar() {
+
+        if (procesada) return;
+
+        procesada = true;
+
+        imagen.removeEventListener("load", terminar);
+        imagen.removeEventListener("error", terminar);
+
+        if (imagen.naturalWidth > 0) {
+
+          try {
+            await imagen.decode();
+          } catch {}
+
+        }
+
+        resolve();
+
+      }
+
+      imagen.addEventListener("load", terminar);
+      imagen.addEventListener("error", terminar);
+
+      if (imagen.complete) {
+        terminar();
+      }
+
+    });
+
+  }
 
   /* ACTUALIZAR PROGRESO */
 
@@ -44,31 +63,27 @@
 
     if (finalizado) return;
 
-    const progreso = Math.min(
-      100,
-      Math.max(0, Math.round(valor))
-    );
+    const progreso = Math.round(valor);
 
-    barra.style.width = `${progreso}%`;
-    porcentaje.textContent = `${progreso}%`;
+    if (barra) {
+      barra.style.width = `${progreso}%`;
+    }
 
-    if (progreso < 35) {
+    if (porcentaje) {
+      porcentaje.textContent = `${progreso}%`;
+    }
 
-      mensaje.textContent = "Preparando tu experiencia...";
+    if (mensaje) {
 
-    } else if (progreso < 75) {
-
-      mensaje.textContent = "Cargando fragancias...";
-
-    } else {
-
-      mensaje.textContent = "Preparando la colección...";
+      mensaje.textContent = progreso < 75
+        ? "Cargando contenido..."
+        : "Preparando tu experiencia...";
 
     }
 
   }
 
-  /* FINALIZAR CARGA */
+  /* FINALIZAR */
 
   function finalizarCarga(completa = true) {
 
@@ -77,12 +92,20 @@
     if (completa) {
 
       actualizarProgreso(100);
-      mensaje.textContent = "¡Bienvenido a Mangotex!";
+
+      if (mensaje) {
+        mensaje.textContent = "¡Bienvenido a Mangotex!";
+      }
 
     } else {
 
-      porcentaje.textContent = "";
-      mensaje.textContent = "Abriendo el Mercado...";
+      if (porcentaje) {
+        porcentaje.textContent = "";
+      }
+
+      if (mensaje) {
+        mensaje.textContent = "Abriendo Mangotex...";
+      }
 
     }
 
@@ -90,46 +113,54 @@
 
     clearTimeout(temporizador);
 
-    setTimeout(() => {
+    if (pantalla) {
 
       pantalla.classList.add("finalizado");
 
-      document.body.style.overflow = overflowAnterior;
-
-      elementosBloqueados.forEach(elemento => {
-        elemento.inert = false;
-      });
-
       setTimeout(() => {
-
         pantalla.remove();
-
       }, 750);
 
-    }, completa ? 250 : 0);
+    }
 
     console.log(
-      "Mangotex Loading Experience finalizado.",
-      completa ? "Carga completa." : "Tiempo máximo alcanzado."
+      "Mangotex Smart Loading:",
+      completa ? "Contenido preparado." : "Límite de espera."
     );
 
   }
 
-  /* CONTROL DE IMÁGENES */
+  /* DETECTAR IMÁGENES PRIORITARIAS */
 
-  function cargarImagenes() {
+  async function iniciarCarga() {
+
+    if (!pantalla) return;
+
+    temporizador = setTimeout(() => {
+
+      finalizarCarga(false);
+
+    }, TIEMPO_MAXIMO);
 
     const imagenes = Array.from(
-      catalogo.querySelectorAll("img")
+      document.querySelectorAll("img")
     ).filter(imagen => {
 
       const posicion = imagen.getBoundingClientRect();
 
-      return posicion.top < window.innerHeight + 200;
+      return (
+        posicion.width > 0 &&
+        posicion.height > 0 &&
+        posicion.top < window.innerHeight + 200
+      );
 
     });
 
     const total = imagenes.length;
+
+    let procesadas = 0;
+
+    actualizarProgreso(0);
 
     if (total === 0) {
 
@@ -138,74 +169,41 @@
 
     }
 
-    actualizarProgreso(0);
+    await Promise.all(
 
-    imagenes.forEach(imagen => {
+      imagenes.map(async imagen => {
 
-      let procesada = false;
+        imagen.loading = "eager";
 
-      function registrarImagen() {
+        await esperarImagen(imagen);
 
-        if (procesada || finalizado) return;
-
-        procesada = true;
-        imagenesProcesadas++;
+        procesadas++;
 
         actualizarProgreso(
-          (imagenesProcesadas / total) * 100
+          (procesadas / total) * 100
         );
 
-        if (imagenesProcesadas >= total) {
+      })
 
-          finalizarCarga();
+    );
 
-        }
-
-      }
-
-      imagen.addEventListener(
-        "load",
-        registrarImagen,
-        { once: true }
-      );
-
-      imagen.addEventListener(
-        "error",
-        registrarImagen,
-        { once: true }
-      );
-
-      if (imagen.complete) {
-
-        registrarImagen();
-
-      }
-
-    });
+    finalizarCarga();
 
   }
 
-  /* PROTECCIÓN CONTRA CARGAS INFINITAS */
-
-  const temporizador = setTimeout(() => {
-
-    finalizarCarga(false);
-
-  }, TIEMPO_MAXIMO);
-
-  /* INICIAR MOTOR */
+  /* INICIAR SISTEMA */
 
   if (document.readyState === "loading") {
 
     document.addEventListener(
       "DOMContentLoaded",
-      cargarImagenes,
+      iniciarCarga,
       { once: true }
     );
 
   } else {
 
-    cargarImagenes();
+    iniciarCarga();
 
   }
 
