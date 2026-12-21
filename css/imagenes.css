@@ -1,0 +1,114 @@
+/* =========================================
+   MANGOTEX IMAGE EXPERIENCE
+   V2.0.8
+========================================= */
+
+.imagen-cargando {
+  position: relative;
+}
+
+/* FONDO DE CARGA */
+
+.imagen-cargando::after {
+  content: "";
+
+  position: absolute;
+  inset: 15px;
+
+  z-index: 2;
+  border-radius: 15px;
+
+  background: linear-gradient(
+    110deg,
+    #141620 20%,
+    #242838 40%,
+    #30364a 50%,
+    #242838 60%,
+    #141620 80%
+  );
+
+  background-size: 250% 100%;
+
+  animation: mangotexSkeleton 1.8s linear infinite;
+
+  pointer-events: none;
+}
+
+.imagen-cargando img {
+  opacity: 0;
+}
+
+.proyecto-imagen img {
+  transition:
+    opacity .7s ease,
+    transform .6s ease;
+}
+
+.imagen-lista img {
+  opacity: 1;
+}
+
+/* MASCOTA */
+
+.mascota-proyecto img {
+  transition: opacity .7s ease;
+}
+
+.mascota-proyecto.imagen-cargando::after {
+  display: none;
+}
+
+/* IMAGEN NO DISPONIBLE */
+
+.imagen-error {
+  position: relative;
+}
+
+.proyecto-imagen.imagen-error img {
+  opacity: 0;
+}
+
+.proyecto-imagen.imagen-error::after {
+  content: "Imagen no disponible";
+
+  position: absolute;
+  inset: 15px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 15px;
+  background: #141620;
+
+  color: #92959f;
+  font-size: 13px;
+}
+
+/* ANIMACIÓN */
+
+@keyframes mangotexSkeleton {
+
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .imagen-cargando::after {
+    animation: none;
+  }
+
+  .proyecto-imagen img,
+  .mascota-proyecto img {
+    transition: none;
+  }
+
+}
