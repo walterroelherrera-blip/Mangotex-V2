@@ -332,7 +332,7 @@ function renderizarProductos(){
         ` : ""}
 
         <img
-          src="${producto.imagen || "Logo.png?v=2.0.0"}"
+          src="${producto.imagen || "assets/imagenes/marca/Logo.png?v=2.0.0"}"
           alt="${producto.imagen ? producto.nombre : "Imagen provisional de Mangotex"}"
           loading="lazy"
         >
