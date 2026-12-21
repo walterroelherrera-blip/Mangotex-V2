@@ -75,9 +75,29 @@ nav{
 }
 
 .logo{
-  font-size:23px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo img{
+  width:48px;
+  height:48px;
+  object-fit:contain;
+  filter:drop-shadow(0 0 10px rgba(255,145,0,.3));
+  transition:.4s;
+}
+
+.logo img:hover{
+  transform:scale(1.1);
+  filter:drop-shadow(0 0 18px rgba(255,145,0,.6));
+}
+
+.logo-texto{
+  font-size:21px;
   font-weight:800;
   letter-spacing:3px;
+  color:white;
 }
 
 .logo span{
@@ -377,6 +397,32 @@ html{
 
 }
 
+  .logo-esquina{
+  position:fixed;
+  bottom:25px;
+  right:25px;
+
+  width:85px;
+  height:auto;
+
+  opacity:.65;
+  z-index:90;
+
+  filter:drop-shadow(0 0 12px rgba(255,145,0,.3));
+
+  transition:.4s;
+  pointer-events:none;
+}
+
+@media(max-width:768px){
+  .logo-esquina{
+    width:50px;
+    bottom:15px;
+    right:15px;
+    opacity:.4;
+  }
+}
+
 </style>
 </head>
 
@@ -386,9 +432,10 @@ html{
 
 <nav>
 
-  <div class="logo">
-    MANGO<span>TEX</span>
-  </div>
+<div class="logo">
+  <img src="logo.png" alt="Logo Mangotex">
+  <span class="logo-texto">MANGOTEX</span>
+</div>
 
   <div class="nav-links">
     <a href="#inicio" class="active">Inicio</a>
@@ -512,6 +559,12 @@ html{
   © 2026 Mangotex. Todos los derechos reservados.
 
 </footer>
+
+  <img
+  src="logo.png"
+  class="logo-esquina"
+  alt="Mangotex"
+>
 
 </body>
 </html>
