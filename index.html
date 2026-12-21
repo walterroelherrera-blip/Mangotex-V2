@@ -1418,6 +1418,130 @@ body::before{
 
 }
 
+/* ========================================
+   MENÚ MÓVIL MANGOTEX
+======================================== */
+
+.menu-toggle{
+  display:none;
+}
+
+@media(max-width:1050px){
+
+  nav{
+    flex-direction:row;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px 18px;
+  }
+
+  /* BOTÓN HAMBURGUESA */
+
+  .menu-toggle{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+    gap:5px;
+    width:44px;
+    height:44px;
+
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:12px;
+
+    cursor:pointer;
+  }
+
+  .menu-toggle span{
+    display:block;
+    width:22px;
+    height:2px;
+
+    background:white;
+    border-radius:5px;
+
+    transition:.3s;
+  }
+
+  /* ANIMACIÓN DE HAMBURGUESA A X */
+
+  .menu-toggle.abierto span:nth-child(1){
+    transform:translateY(7px) rotate(45deg);
+  }
+
+  .menu-toggle.abierto span:nth-child(2){
+    opacity:0;
+  }
+
+  .menu-toggle.abierto span:nth-child(3){
+    transform:translateY(-7px) rotate(-45deg);
+  }
+
+  /* MENÚ DESPLEGABLE */
+
+  .nav-links{
+    position:absolute;
+    top:calc(100% + 12px);
+    left:0;
+    right:0;
+
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    flex-wrap:nowrap;
+
+    gap:6px;
+    padding:15px;
+
+    background:rgba(12,14,20,.97);
+    backdrop-filter:blur(25px);
+
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:20px;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.4);
+
+    max-height:70vh;
+    overflow-y:auto;
+
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(-15px);
+
+    transition:.35s;
+  }
+
+  .nav-links.abierto{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+  }
+
+  .nav-links a{
+    padding:13px 18px;
+    font-size:15px;
+  }
+
+  .nav-links .nav-mercado{
+    text-align:center;
+    margin-top:5px;
+  }
+
+  /* AJUSTAR ESPACIO DE PORTADA */
+
+  .hero{
+    min-height:auto;
+    padding:140px 20px 60px;
+  }
+
+  html{
+    scroll-padding-top:110px;
+  }
+
+}
+
 </style>
 
 </head>
@@ -1444,7 +1568,19 @@ body::before{
 
   </a>
 
-<div class="nav-links">
+<button class="menu-toggle"
+        id="menuToggle"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="menuNavegacion">
+
+  <span></span>
+  <span></span>
+  <span></span>
+
+</button>
+
+<div class="nav-links" id="menuNavegacion">
 
   <a href="#inicio" class="active">Inicio</a>
 
@@ -2112,6 +2248,86 @@ if("IntersectionObserver" in window){
     });
 
 }
+
+</script>
+
+   <script>
+
+/* CONTROL DEL MENÚ MÓVIL */
+
+const menuToggle =
+  document.getElementById("menuToggle");
+
+const menuNavegacion =
+  document.getElementById("menuNavegacion");
+
+function cerrarMenu(){
+
+  menuToggle.classList.remove("abierto");
+  menuNavegacion.classList.remove("abierto");
+
+  menuToggle.setAttribute("aria-expanded","false");
+  menuToggle.setAttribute("aria-label","Abrir menú");
+
+}
+
+menuToggle.addEventListener("click", () => {
+
+  const abierto =
+    menuNavegacion.classList.toggle("abierto");
+
+  menuToggle.classList.toggle("abierto", abierto);
+
+  menuToggle.setAttribute(
+    "aria-expanded",
+    String(abierto)
+  );
+
+  menuToggle.setAttribute(
+    "aria-label",
+    abierto ? "Cerrar menú" : "Abrir menú"
+  );
+
+});
+
+/* CERRAR AL SELECCIONAR UN APARTADO */
+
+menuNavegacion.querySelectorAll("a")
+  .forEach(enlace => {
+
+    enlace.addEventListener("click", cerrarMenu);
+
+  });
+
+/* CERRAR AL TOCAR FUERA */
+
+document.addEventListener("click", evento => {
+
+  if(!evento.target.closest("nav")){
+    cerrarMenu();
+  }
+
+});
+
+/* CERRAR CON ESCAPE */
+
+document.addEventListener("keydown", evento => {
+
+  if(evento.key === "Escape"){
+    cerrarMenu();
+  }
+
+});
+
+/* RESTABLECER AL CAMBIAR A COMPUTADORA */
+
+window.addEventListener("resize", () => {
+
+  if(window.innerWidth > 1050){
+    cerrarMenu();
+  }
+
+});
 
 </script>
    
