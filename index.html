@@ -1230,6 +1230,158 @@ body::before{
 
 }
 
+/* ========================================
+   MASCOTA MANGOTEX
+======================================== */
+
+.proyectos-grid{
+  row-gap:30px;
+  align-items:stretch;
+}
+
+.proyecto-card{
+  position:relative;
+  overflow:visible;
+}
+
+.proyecto-card:has(.mascota-proyecto){
+  margin-top:0;
+}
+
+.proyectos-grid:has(.mascota-proyecto){
+  padding-top:210px;
+}
+
+/* MASCOTA */
+
+.mascota-proyecto{
+  position:absolute;
+  bottom:calc(100% - 12px);
+  left:20px;
+
+  width:200px;
+
+  z-index:5;
+
+  opacity:0;
+  transform:translateY(40px);
+
+  transition:
+    opacity .8s ease,
+    transform 1s cubic-bezier(.22,1,.36,1);
+}
+
+.mascota-proyecto.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.mascota-proyecto img{
+  display:block;
+  width:100%;
+  height:auto;
+
+  filter:drop-shadow(
+    0 0 20px rgba(255,145,0,.25)
+  );
+}
+
+.proyecto-card:hover .mascota-proyecto img{
+  transform:rotate(-3deg);
+}
+
+/* NUBE DE DIÁLOGO */
+
+.mascota-nube{
+  position:absolute;
+
+  top:0;
+  left:75%;
+
+  width:180px;
+  padding:15px;
+
+  background:#fff;
+  color:#171717;
+
+  border:2px solid #ff9100;
+  border-radius:18px;
+
+  font-size:14px;
+  font-weight:700;
+  line-height:1.5;
+  text-align:center;
+
+  box-shadow:
+    0 0 25px rgba(255,145,0,.25);
+
+  opacity:0;
+  transform:scale(.7);
+
+  transition:
+    opacity .5s ease 1s,
+    transform .5s ease 1s;
+}
+
+/* PUNTA DE LA NUBE */
+
+.mascota-nube::after{
+  content:"";
+  position:absolute;
+
+  bottom:-9px;
+  left:25px;
+
+  width:14px;
+  height:14px;
+
+  background:white;
+
+  border-right:2px solid #ff9100;
+  border-bottom:2px solid #ff9100;
+
+  transform:rotate(45deg);
+}
+
+/* APARICIÓN DEL MENSAJE */
+
+.mascota-proyecto.visible .mascota-nube{
+  opacity:1;
+  transform:scale(1);
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media(max-width:768px){
+
+  .proyectos-grid:has(.mascota-proyecto){
+    padding-top:170px;
+  }
+
+  .mascota-proyecto{
+    width:150px;
+    left:10px;
+  }
+
+  .mascota-nube{
+    width:130px;
+    font-size:12px;
+    padding:10px;
+  }
+
+}
+
+/* ACCESIBILIDAD */
+
+@media(prefers-reduced-motion:reduce){
+
+  .mascota-proyecto,
+  .mascota-nube{
+    transition:none;
+  }
+
+}
+
 </style>
 
 </head>
@@ -1729,6 +1881,9 @@ const proyectosMangotex = [
 
     imagen:"Roetrim.png",
 
+   mascota:true,
+   mensaje:"Este fue nuestro primer proyecto",
+
     sitio:"https://roetrimsolutions.com",
 
     color:"#397cff",
@@ -1771,6 +1926,24 @@ proyectosMangotex.forEach(proyecto => {
         --brillo-proyecto:${proyecto.brillo};
       ">
 
+      ${proyecto.mascota ? `
+
+  <div class="mascota-proyecto">
+
+    <div class="mascota-nube">
+      ${proyecto.mensaje}
+    </div>
+
+    <img
+      src="MascotaProyecto.png"
+      alt="Mascota de Mangotex"
+      loading="lazy"
+    >
+
+  </div>
+
+` : ""}
+
       <div class="proyecto-imagen">
 
         <img
@@ -1807,6 +1980,38 @@ proyectosMangotex.forEach(proyecto => {
   `;
 
 });
+
+</script>
+
+<script>
+
+const observadorMascota = new IntersectionObserver(
+  entradas => {
+
+    entradas.forEach(entrada => {
+
+      if(entrada.isIntersecting){
+
+        entrada.target.classList.add("visible");
+
+        observadorMascota.unobserve(
+          entrada.target
+        );
+
+      }
+
+    });
+
+  },
+  {threshold:0.2}
+);
+
+document.querySelectorAll(".mascota-proyecto")
+  .forEach(mascota => {
+
+    observadorMascota.observe(mascota);
+
+  });
 
 </script>
    
