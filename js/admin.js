@@ -25,6 +25,11 @@ import {
   detenerGestionProductos
 } from "./gestion-productos.js?v=2.1.4";
 
+import {
+  iniciarInventario,
+  detenerInventario
+} from "./inventario.js?v=2.2.0";
+
 /* ========================================
    ELEMENTOS DEL SISTEMA
 ======================================== */
@@ -106,9 +111,10 @@ function bloquearBotones(bloqueado) {
    CONTROL DE INTERFAZ
 ======================================== */
 
-function mostrarLogin() {
-   
-detenerGestionProductos();
+function mostrarLogin(){
+
+  detenerGestionProductos();
+  detenerInventario();
 
   verificandoSesion.hidden = true;
   adminPanel.hidden = true;
@@ -123,9 +129,10 @@ detenerGestionProductos();
 
 }
 
-function mostrarVerificacion() {
+function mostrarVerificacion(){
 
-detenerGestionProductos();
+  detenerGestionProductos();
+  detenerInventario();
 
   verificandoSesion.hidden = false;
   loginPanel.hidden = true;
@@ -155,6 +162,8 @@ function mostrarAdmin(usuario, datos) {
   abrirSeccion("dashboard");
 
   iniciarGestionProductos(usuario); 
+
+  iniciarInventario(usuario); 
 
 }
 
