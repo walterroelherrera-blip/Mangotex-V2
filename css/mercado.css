@@ -1236,3 +1236,47 @@ a{
   background: rgba(167, 139, 250, .09);
   border-color: rgba(167, 139, 250, .25);
 }
+
+/* =========================================
+   MANGOTEX V2.1.7
+   SMART CART PROTECTION
+========================================= */
+
+.carrito-item.no-disponible{
+  opacity:.75;
+}
+
+.carrito-alerta-producto{
+  display:block;
+  color:#f87171;
+  font-size:12px;
+  font-weight:600;
+  line-height:1.5;
+}
+
+.carrito-cantidad button:disabled{
+  opacity:.25;
+  cursor:not-allowed;
+  border-color:var(--borde);
+  color:var(--secundario);
+}
+
+.carrito-aviso{
+  padding:16px;
+  margin-bottom:18px;
+  border-radius:14px;
+  background:rgba(255,145,0,.07);
+  border:1px solid rgba(255,145,0,.2);
+}
+
+.carrito-aviso strong{
+  color:#ffb347;
+  font-size:13px;
+}
+
+.carrito-aviso p{
+  color:var(--secundario);
+  font-size:12px;
+  line-height:1.7;
+  margin-top:8px;
+}
