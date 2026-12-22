@@ -13,11 +13,10 @@ import {
   collection,
   doc,
   onSnapshot,
-  setDoc,
+  runTransaction,
   serverTimestamp,
   getDocFromServer
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-
 /* =========================================
    CONFIGURACIÓN
 ========================================= */
