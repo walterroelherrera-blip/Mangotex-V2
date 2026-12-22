@@ -6,6 +6,11 @@
 import { auth, db } from "./firebase.js";
 
 import {
+  doc,
+  getDocFromServer
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+import {
   GoogleAuthProvider,
   signInWithPopup,
   signInWithEmailAndPassword,
@@ -463,10 +468,10 @@ async function iniciarSistema() {
 
         }
 
-        console.error(
-          "Mangotex Admin | Error de verificación:",
-          error.code
-        );
+console.error(
+  "Mangotex Admin | Error de verificación:",
+  error
+);
 
         mensajePendiente =
           "No fue posible verificar tus permisos.";
