@@ -10,7 +10,7 @@
 ========================================= */
 
 const CONFIG = {
-version: "2.1.3",
+version: "2.1.7",
   moneda: "MXN",
   almacenamiento: "mangotex_v2_carrito"
 };
@@ -432,6 +432,29 @@ function agregarProducto(id){
 }
 
 /* =========================================
+   PROTECCIÓN INTELIGENTE DEL CARRITO
+========================================= */
+
+function validarCarrito(){
+
+  const noDisponibles = carrito.filter(item => {
+
+    const producto = productos.find(
+      p => p.id === item.id
+    );
+
+    return !producto || !producto.disponible;
+
+  });
+
+  return {
+    valido: carrito.length > 0 && noDisponibles.length === 0,
+    noDisponibles
+  };
+
+}
+
+/* =========================================
    GENERAR CARRITO
 ========================================= */
 
@@ -442,6 +465,8 @@ function renderizarCarrito(){
   let total = 0;
   let cantidadTotal = 0;
 
+  const validacion = validarCarrito();
+
   carrito.forEach(item => {
 
     const producto = productos.find(
@@ -450,15 +475,22 @@ function renderizarCarrito(){
 
     if(!producto) return;
 
+    const disponible = producto.disponible;
+
     const subtotal =
       producto.precios[item.ml] * item.cantidad;
 
-    total += subtotal;
+    if(disponible){
+      total += subtotal;
+    }
+
     cantidadTotal += item.cantidad;
 
     const fila = document.createElement("div");
 
-    fila.className = "carrito-item";
+    fila.className = disponible
+      ? "carrito-item"
+      : "carrito-item no-disponible";
 
     fila.innerHTML = `
 
@@ -468,9 +500,23 @@ function renderizarCarrito(){
 
         <p>${item.ml} ml · ${producto.marca}</p>
 
-        <strong>
-          ${formatoPrecio.format(subtotal)}
-        </strong>
+        ${disponible ? `
+
+          <strong>
+            ${formatoPrecio.format(subtotal)}
+          </strong>
+
+        ` : `
+
+          <span class="carrito-alerta-producto">
+
+            ${producto.estado === "proximamente"
+              ? "● Próximamente"
+              : "● No disponible actualmente"}
+
+          </span>
+
+        `}
 
       </div>
 
@@ -488,7 +534,8 @@ function renderizarCarrito(){
           data-accion="sumar"
           data-id="${item.id}"
           data-ml="${item.ml}"
-          aria-label="Aumentar cantidad">+</button>
+          aria-label="Aumentar cantidad"
+          ${disponible ? "" : "disabled"}>+</button>
 
       </div>
 
@@ -509,13 +556,40 @@ function renderizarCarrito(){
 
   }
 
+  if(validacion.noDisponibles.length > 0){
+
+    const aviso = document.createElement("div");
+
+    aviso.className = "carrito-aviso";
+    aviso.setAttribute("role", "status");
+
+    aviso.innerHTML = `
+      <strong>Disponibilidad actualizada</strong>
+      <p>
+        Algunos productos no están disponibles.
+        Retíralos del carrito para continuar o espera
+        a que vuelvan a estar disponibles.
+      </p>
+    `;
+
+    productosCarrito.prepend(aviso);
+
+  }
+
   contadorCarrito.textContent = cantidadTotal;
 
   totalCarrito.textContent =
     formatoPrecio.format(total) + " MXN";
 
-  document.getElementById("finalizarPedido").disabled =
-    carrito.length === 0;
+  const finalizar =
+    document.getElementById("finalizarPedido");
+
+  finalizar.disabled = !validacion.valido;
+
+  finalizar.textContent =
+    validacion.noDisponibles.length > 0
+      ? "Revisa tu carrito"
+      : "Continuar pedido";
 
 }
 
@@ -536,9 +610,15 @@ productosCarrito.addEventListener("click", evento => {
 
   if(!item) return;
 
-  if(boton.dataset.accion === "sumar"){
+if(boton.dataset.accion === "sumar"){
 
-    item.cantidad++;
+  const producto = productos.find(
+    p => p.id === item.id
+  );
+
+  if(!producto || !producto.disponible) return;
+
+  item.cantidad++;
 
   }else if(boton.dataset.accion === "restar"){
 
@@ -655,7 +735,7 @@ document.querySelectorAll(".categoria")
 document.getElementById("finalizarPedido")
   .addEventListener("click", () => {
 
-    if(carrito.length === 0) return;
+if(!validarCarrito().valido) return;
 
     alert(
       "El sistema de pedidos estará disponible próximamente."
