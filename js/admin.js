@@ -23,17 +23,17 @@ import {
 import {
   iniciarGestionProductos,
   detenerGestionProductos
-} from "./gestion-productos.js?v=2.1.4";
+} from "./gestion-productos.js?v=2.2.2"
 
 import {
   iniciarInventario,
   detenerInventario
-} from "./inventario.js?v=2.2.0";
+} from "./inventario.js?v=2.2.2"
 
 import {
   iniciarHistorial,
   detenerHistorial
-} from "./historial.js?v=2.2.2";
+} from "./historial.js?v=2.2.2"
 
 /* ========================================
    ELEMENTOS DEL SISTEMA
