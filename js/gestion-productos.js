@@ -6,6 +6,10 @@
 import { auth, db } from "./firebase.js";
 
 import {
+  registrarActividad
+} from "./historial.js?v=2.2.2";
+
+import {
   collection,
   doc,
   onSnapshot,
@@ -425,24 +429,70 @@ console.log("MANGOTEX | Diagnóstico de producto", {
 
   try {
 
-    await setDoc(
-      doc(db, "productos", id),
-      {
+    const referencia = doc(db, "productos", id);
 
-        estado,
+const productoHistorial = productos.find(
+  p => p.id === id
+);
 
-        precios: {
-          "5": precio5,
-          "10": precio10
-        },
+const nuevosDatos = {
 
-        oferta,
-        nuevo,
+  estado,
 
-        actualizado: serverTimestamp()
+  precios: {
+    "5": precio5,
+    "10": precio10
+  },
 
-      }
-    );
+  oferta,
+
+  nuevo
+
+};
+
+await runTransaction(db, async transaccion => {
+
+  const documento = await transaccion.get(referencia);
+
+  const datos = documento.exists()
+    ? documento.data()
+    : null;
+
+  const anterior = datos ? {
+
+    estado: datos.estado,
+
+    precios: datos.precios,
+
+    oferta: datos.oferta,
+
+    nuevo: datos.nuevo
+
+  } : null;
+
+  transaccion.set(referencia, {
+
+    ...nuevosDatos,
+
+    actualizado: serverTimestamp()
+
+  });
+
+  registrarActividad(
+
+    transaccion,
+
+    "producto",
+
+    productoHistorial,
+
+    anterior,
+
+    nuevosDatos
+
+  );
+
+});
 
     mensaje.textContent = "Cambios guardados.";
     mensaje.className = "mensaje-producto exito";
