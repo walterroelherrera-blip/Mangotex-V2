@@ -23,12 +23,12 @@ import {
 import {
   iniciarGestionProductos,
   detenerGestionProductos
-} from "./gestion-productos.js?v=2.2.2"
+} from "./gestion-productos.js?v=2.2.3"
 
 import {
   iniciarInventario,
   detenerInventario
-} from "./inventario.js?v=2.2.2"
+} from "./inventario.js?v=2.2.3"
 
 import {
   iniciarHistorial,
