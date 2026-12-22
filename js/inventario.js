@@ -6,6 +6,10 @@
 import { auth, db } from "./firebase.js";
 
 import {
+  registrarActividad
+} from "./historial.js?v=2.2.2";
+
+import {
   collection,
   doc,
   onSnapshot,
