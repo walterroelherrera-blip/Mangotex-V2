@@ -391,6 +391,15 @@ async function guardarProducto(tarjeta) {
     '[data-campo="nuevo"]'
   ).checked;
 
+console.log("MANGOTEX | Diagnóstico de producto", {
+  id,
+  estado,
+  precio5,
+  precio10,
+  oferta,
+  nuevo
+});
+
   if (
     !estadosValidos.includes(estado) ||
     !Number.isFinite(precio5) ||
