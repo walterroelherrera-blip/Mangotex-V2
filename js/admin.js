@@ -6,11 +6,6 @@
 import { auth, db } from "./firebase.js";
 
 import {
-  iniciarGestionProductos,
-  detenerGestionProductos
-} from "./gestion-productos.js?v=2.1.1";
-
-import {
   GoogleAuthProvider,
   signInWithPopup,
   signInWithEmailAndPassword,
