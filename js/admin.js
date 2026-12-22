@@ -21,9 +21,9 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 import {
-  doc,
-  getDocFromServer
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+  iniciarGestionProductos,
+  detenerGestionProductos
+} from "./gestion-productos.js?v=2.1.4";
 
 /* ========================================
    ELEMENTOS DEL SISTEMA
