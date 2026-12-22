@@ -249,16 +249,61 @@ function renderizarInventario(){
 
       try{
 
-        await setDoc(
-          doc(db, "inventario", producto.id),
-          {
-            capacidad: total,
-            restantes: actual,
-            actualizado: serverTimestamp(),
-            actualizadoPor: usuarioActual
-          }
-        );
+const referencia = doc(
+  db,
+  "inventario",
+  producto.id
+);
 
+const nuevosDatos = {
+
+  capacidad: total,
+
+  restantes: actual
+
+};
+
+await runTransaction(db, async transaccion => {
+
+  const documento = await transaccion.get(referencia);
+
+  const datos = documento.exists()
+    ? documento.data()
+    : null;
+
+  const anterior = datos ? {
+
+    capacidad: datos.capacidad,
+
+    restantes: datos.restantes
+
+  } : null;
+
+  transaccion.set(referencia, {
+
+    ...nuevosDatos,
+
+    actualizado: serverTimestamp(),
+
+    actualizadoPor: usuarioActual
+
+  });
+
+  registrarActividad(
+
+    transaccion,
+
+    "inventario",
+
+    producto,
+
+    anterior,
+
+    nuevosDatos
+
+  );
+
+});
         mensaje.textContent =
           "Inventario guardado correctamente.";
 
