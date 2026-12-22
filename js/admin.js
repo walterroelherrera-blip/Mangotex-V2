@@ -30,6 +30,11 @@ import {
   detenerInventario
 } from "./inventario.js?v=2.2.0";
 
+import {
+  iniciarHistorial,
+  detenerHistorial
+} from "./historial.js?v=2.2.2";
+
 /* ========================================
    ELEMENTOS DEL SISTEMA
 ======================================== */
@@ -115,6 +120,7 @@ function mostrarLogin(){
 
   detenerGestionProductos();
   detenerInventario();
+  detenerHistorial(); 
 
   verificandoSesion.hidden = true;
   adminPanel.hidden = true;
@@ -133,6 +139,7 @@ function mostrarVerificacion(){
 
   detenerGestionProductos();
   detenerInventario();
+  detenerHistorial(); 
 
   verificandoSesion.hidden = false;
   loginPanel.hidden = true;
@@ -164,6 +171,8 @@ function mostrarAdmin(usuario, datos) {
   iniciarGestionProductos(usuario); 
 
   iniciarInventario(usuario); 
+
+  iniciarHistorial(usuario); 
 
 }
 
