@@ -35,6 +35,11 @@ import {
   detenerHistorial
 } from "./historial.js?v=2.2.2"
 
+import {
+  iniciarDashboard,
+  detenerDashboard
+} from "./dashboard.js?v=2.2.5";
+
 /* ========================================
    ELEMENTOS DEL SISTEMA
 ======================================== */
@@ -140,6 +145,7 @@ function mostrarVerificacion(){
   detenerGestionProductos();
   detenerInventario();
   detenerHistorial(); 
+  detenerDashboard(); 
 
   verificandoSesion.hidden = false;
   loginPanel.hidden = true;
@@ -173,6 +179,8 @@ function mostrarAdmin(usuario, datos) {
   iniciarInventario(usuario); 
 
   iniciarHistorial(usuario); 
+
+  detenerDashboard(); 
 
 }
 
