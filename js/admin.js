@@ -180,7 +180,7 @@ function mostrarAdmin(usuario, datos) {
 
   iniciarHistorial(usuario); 
 
-  detenerDashboard(); 
+  iniciarDashboard(usuario);
 
 }
 
