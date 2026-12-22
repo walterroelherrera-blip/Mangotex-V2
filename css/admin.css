@@ -1483,3 +1483,214 @@ input::placeholder {
   }
 
 }
+
+/* =========================================
+   MANGOTEX V2.2.5
+   BUSINESS INTELLIGENCE DESIGN
+========================================= */
+
+#dashboardInteligente{
+  margin-top:40px;
+}
+
+.dashboard-encabezado{
+  margin-bottom:24px;
+}
+
+.dashboard-encabezado > span{
+  color:#ff9100;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:3px;
+}
+
+.dashboard-encabezado h2{
+  font-size:26px;
+  margin:10px 0;
+}
+
+.dashboard-encabezado p{
+  color:var(--secundario);
+  font-size:13px;
+  line-height:1.6;
+}
+
+/* GRID DE ESTADÍSTICAS */
+
+.dashboard-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+}
+
+.dashboard-metrica{
+  --acento:#ff9100;
+
+  position:relative;
+  overflow:hidden;
+  min-width:0;
+  padding:25px;
+  border:1px solid var(--borde);
+  border-radius:20px;
+
+  background:
+    radial-gradient(
+      ellipse at top right,
+      color-mix(in srgb,var(--acento) 12%,transparent),
+      transparent 70%
+    ),
+    rgba(255,255,255,.025);
+
+  transition:transform .25s,border-color .25s;
+}
+
+.dashboard-metrica:hover{
+  transform:translateY(-3px);
+  border-color:var(--acento);
+}
+
+.dashboard-metrica::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:25px;
+  width:45px;
+  height:2px;
+  background:var(--acento);
+  box-shadow:0 0 15px var(--acento);
+}
+
+.dashboard-metrica.naranja{
+  --acento:#ff9100;
+}
+
+.dashboard-metrica.azul{
+  --acento:#397cff;
+}
+
+.dashboard-metrica.verde{
+  --acento:#34d399;
+}
+
+.dashboard-metrica.morado{
+  --acento:#a78bfa;
+}
+
+.dashboard-metrica.rojo{
+  --acento:#f87171;
+}
+
+.dashboard-metrica small{
+  display:block;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  color:var(--secundario);
+}
+
+.dashboard-metrica strong{
+  display:block;
+  font-size:clamp(24px,2.5vw,36px);
+  font-weight:700;
+  color:var(--acento);
+  margin:20px 0 10px;
+  overflow-wrap:anywhere;
+}
+
+.dashboard-metrica p{
+  color:var(--secundario);
+  font-size:12px;
+  line-height:1.5;
+}
+
+/* CENTRO DE ALERTAS */
+
+.dashboard-alertas-panel{
+  margin-top:30px;
+  padding:26px;
+  border:1px solid var(--borde);
+  border-radius:22px;
+  background:rgba(255,255,255,.025);
+}
+
+#alertasInventario{
+  display:grid;
+  gap:10px;
+  color:var(--secundario);
+  font-size:13px;
+}
+
+.dashboard-alerta{
+  --alerta:#92959f;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  padding:16px;
+  border-radius:12px;
+  border:1px solid var(--borde);
+  border-left:3px solid var(--alerta);
+  background:rgba(255,255,255,.025);
+}
+
+.dashboard-alerta strong{
+  font-size:13px;
+  color:white;
+}
+
+.dashboard-alerta span{
+  font-size:12px;
+  color:var(--alerta);
+}
+
+.dashboard-alerta[data-nivel="critico"]{
+  --alerta:#f87171;
+}
+
+.dashboard-alerta[data-nivel="bajo"]{
+  --alerta:#fbbf24;
+}
+
+.dashboard-alerta[data-nivel="pendiente"]{
+  --alerta:#92959f;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1200px){
+
+  .dashboard-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+}
+
+@media(max-width:600px){
+
+  .dashboard-grid{
+    grid-template-columns:1fr;
+  }
+
+  .dashboard-metrica{
+    padding:20px;
+  }
+
+  .dashboard-alertas-panel{
+    padding:18px;
+  }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+  .dashboard-metrica{
+    transition:none;
+  }
+
+  .dashboard-metrica:hover{
+    transform:none;
+  }
+
+}
